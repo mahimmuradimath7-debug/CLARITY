@@ -1,0 +1,12 @@
+{
+  "admin": {
+    "password_hash": "7720b79553c09e1ee0b32847d24b882f47c5ad92ca5ada73c4bf61583573cb64",
+    "role": "admin",
+    "name": "Mission Commander"
+  },
+  "analyst": {
+    "password_hash": "38e747c76476d93c7232af890ab4423f6aeb1882c2f0750408772c83b616306d",
+    "role": "analyst",
+    "name": "Photogrammetry Analyst"
+  }
+}
