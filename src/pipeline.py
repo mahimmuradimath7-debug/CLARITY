@@ -1045,7 +1045,9 @@ def run_registration_pipeline(
             f"(profile: {fusion_stats.get('profile_tag')})"
         )
     elif matcher_type.lower() == "ensemble":
-        _progress(4, total_steps, "Running Multi-Model Ensemble feature matching (RoMa v2 + LoFTR + SIFT)...")
+        _progress(4, total_steps, "Running Super-Ensemble Multi-Model Matching (RoMa v2 + LoFTR + SIFT Variants + YOLO11 + RIFT2)...")
+        # Ensure epipolar constraint pre-filtering is enabled for high-accuracy outlier pruning
+        config.setdefault('pipeline', {}).setdefault('epipolar_filter', True)
         ensemble = EnsembleMatcher(
             confidence_threshold=0.2,
             spatial_tolerance=3.0,

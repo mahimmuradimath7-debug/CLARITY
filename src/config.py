@@ -93,7 +93,7 @@ def _builtin_defaults() -> Dict[str, Any]:
             'enable_subpixel': True,
             'subpixel_patch_size': 128,
             'subpixel_response_threshold': 0.05,
-            'epipolar_filter': False,
+            'epipolar_filter': True,
             'epipolar_threshold_px': 2.0,
             'triplet_validation': False,
         },

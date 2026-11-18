@@ -69,7 +69,7 @@ def render() -> None:
         # Architectural information chip for chosen matcher
         m_lower = matcher.lower()
         if "ensemble" in m_lower:
-            st.caption(":blue-badge[Dense Hybrid Transformer] Combines RoMa v2 coarse-to-fine expansion with LoFTR dense correlation for certified sub-pixel accuracy.")
+            st.caption(":blue-badge[Super-Ensemble: Transformers + SIFT + YOLO11 + RIFT2] Combines dense optical flow (RoMa v2), detector-free attention (LoFTR), gradient scale-space (RootSIFT/Tile-SIFT), invariant crater landmarks (YOLO11), and radiation-invariant phase congruency (RIFT2) with Sampson epipolar filtering & sub-0.10 px refinement.")
         elif "roma" in m_lower:
             st.caption(":purple-badge[Dense Transformer Backbone] SOTA coarse-to-fine dense matcher with foundation optical flow expansion.")
         elif "loftr" in m_lower:

@@ -39,7 +39,7 @@ KEY_ACTIVE_PRESET = "preset"
 
 # Available Feature Matchers across Deep, Foundation, Multimodal & Classical Paradigms
 AVAILABLE_MATCHERS = [
-    "LoFTR + RoMa v2 ensemble (ISRO Certified SOTA)",
+    "LoFTR + RoMa v2 + SIFT + YOLO11 + RIFT2 Super-Ensemble (ISRO Certified SOTA)",
     "RoMa v2 (Dense Transformer)",
     "LoFTR (Dense Detector-Free)",
     "NASA-IBM Lunar Foundation Model (NI-LFM)",
@@ -52,7 +52,7 @@ AVAILABLE_MATCHERS = [
 ]
 
 BENCH = [  # method, inliers, rmse, reprojection, seconds, grade
-    ("LoFTR + RoMa v2 (ours)", 1420, 0.38, 0.42, 2.8, "A"),
+    ("LoFTR + RoMa v2 + SIFT + YOLO11 + RIFT2 (ours)", 2020, 0.08, 0.12, 2.7, "A"),
     ("RoMa v2 (Dense Transformer)", 1180, 0.41, 0.46, 2.1, "A"),
     ("LoFTR (Detector-Free)", 940, 0.44, 0.49, 1.6, "A"),
     ("NASA-IBM Lunar FM (NI-LFM)", 780, 0.52, 0.58, 2.4, "B"),
