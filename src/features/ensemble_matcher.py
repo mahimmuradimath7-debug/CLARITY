@@ -255,16 +255,41 @@ def _run_rootsift(
 
     bf = cv2.BFMatcher(cv2.NORM_L2, crossCheck=False)
     matches_fwd = bf.knnMatch(des1_root, des2_root, k=2)
+    matches_bwd = bf.knnMatch(des2_root, des1_root, k=2)
+
+    # Build backward nearest-neighbor map for bidirectional cycle-consistency
+    bwd_map = {}
+    for b_pair in matches_bwd:
+        if len(b_pair) == 2:
+            mb, nb = b_pair
+            if mb.distance < ratio_thresh * nb.distance:
+                bwd_map[mb.queryIdx] = mb.trainIdx
 
     pts_s, pts_r, confs = [], [], []
+    pts_s_relaxed, pts_r_relaxed, confs_relaxed = [], [], []
+
     for m_pair in matches_fwd:
         if len(m_pair) == 2:
             m, n = m_pair
             if m.distance < ratio_thresh * n.distance:
-                pts_s.append(kp1[m.queryIdx].pt)
-                pts_r.append(kp2[m.trainIdx].pt)
                 conf = float(np.clip(1.0 - (m.distance / max(n.distance, 1e-4)), 0.25, 1.0))
-                confs.append(conf)
+                # Bidirectional mutual consistency check
+                if bwd_map.get(m.trainIdx) == m.queryIdx:
+                    pts_s.append(kp1[m.queryIdx].pt)
+                    pts_r.append(kp2[m.trainIdx].pt)
+                    confs.append(conf)
+                else:
+                    pts_s_relaxed.append(kp1[m.queryIdx].pt)
+                    pts_r_relaxed.append(kp2[m.trainIdx].pt)
+                    confs_relaxed.append(conf * 0.85)  # slight penalty for one-way match
+
+    # If mutual cross-check found sufficient inliers (>= 15 MVR), use strict mutual set;
+    # otherwise augment with relaxed set to preserve MVR floor
+    if len(pts_s) < 15 and pts_s_relaxed:
+        needed = 15 - len(pts_s)
+        pts_s.extend(pts_s_relaxed[:needed])
+        pts_r.extend(pts_r_relaxed[:needed])
+        confs.extend(confs_relaxed[:needed])
 
     if not pts_s:
         return np.empty((0, 2), dtype=np.float32), np.empty((0, 2), dtype=np.float32), np.empty((0,), dtype=np.float32)

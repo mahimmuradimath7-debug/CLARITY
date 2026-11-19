@@ -80,13 +80,15 @@ def estimate_transform(
     # --- STEP 1.5: Epipolar Geometry / Fundamental Matrix Pre-Filter ------
     epipolar_enabled = config.get('pipeline', {}).get('epipolar_filter', False)
     epipolar_threshold = float(config.get('pipeline', {}).get('epipolar_threshold_px', 2.0))
+    epipolar_mask = np.ones(len(pts_src), dtype=bool)
     if epipolar_enabled and len(pts_src) >= 8:
         try:
             from .epipolar_filter import epipolar_filter_matches
-            filtered_src, filtered_ref, _, _, stats = epipolar_filter_matches(
+            filtered_src, filtered_ref, _, epi_mask, stats = epipolar_filter_matches(
                 pts_src, pts_ref, threshold_px=epipolar_threshold
             )
             if stats.get('applied', False):
+                epipolar_mask = epi_mask
                 pts_src = filtered_src
                 pts_ref = filtered_ref
                 logger.info(f"[estimate_transform] Epipolar pre-filter active: {len(pts_src)} correspondences retained")
@@ -155,9 +157,18 @@ def estimate_transform(
         kwargs['diagnostics']['model_type'] = model_type
         kwargs['diagnostics']['fallback_code'] = fallback_code
 
+    def _map_to_full(mask):
+        if mask is None:
+            return np.zeros(len(epipolar_mask), dtype=bool)
+        if np.any(~epipolar_mask):
+            full_m = np.zeros(len(epipolar_mask), dtype=bool)
+            full_m[epipolar_mask] = mask
+            return full_m
+        return mask
+
     if H is None or inliers is None or n_initial == 0:
         logger.error("[INSUFFICIENT_INLIERS] All model fallbacks failed — returning zero inlier mask")
-        return None, np.zeros(len(pts_src), dtype=bool)
+        return None, np.zeros(len(epipolar_mask), dtype=bool)
 
     # --- STEP 3b: Forward-backward consistency (Dual-RANSAC) ---------------
     # After the forward pass (src→ref), estimate a reverse homography (ref→src)
@@ -218,6 +229,7 @@ def estimate_transform(
     # Threshold shrinks each pass (3 passes, tightening by 0.65×, floor at 1.0px).
     # Floor kept at 1.0px so orbital imagery (where sub-pixel accuracy is achievable
     # but not 0.3px) doesn't lose valid inliers to an unrealistically tight gate.
+    covariances = kwargs.get('covariances', None)
     if np.sum(inliers) >= 4 and H is not None and H.shape == (3, 3):
         _inliers_before_mp = inliers.copy()
         _H_before_mp = H.copy() if H is not None else None
@@ -228,6 +240,7 @@ def estimate_transform(
             confidence=confidence,
             tighten_factor=0.65,
             floor_threshold=1.0,
+            covariances=covariances,
         )
         n_after_mp = int(np.sum(inliers))
         if n_after_mp < 4:
@@ -243,17 +256,25 @@ def estimate_transform(
     # --- STEP 6: Non-rigid jitter modeling (TPS or Decoupled Pushbroom Spline) ---
     if use_tps and np.sum(inliers) > 10:
         jitter_mode = config.get('pipeline', {}).get('jitter_model', 'auto')
-        is_strip = (span_y / max(span_x, 1.0) > 2.0) or (span_x / max(span_y, 1.0) > 2.0)
+        
+        inlier_pts_s = pts_src[inliers]
+        span_cur_x = float(inlier_pts_s[:, 0].max() - inlier_pts_s[:, 0].min()) if len(inlier_pts_s) > 0 else span_x
+        span_cur_y = float(inlier_pts_s[:, 1].max() - inlier_pts_s[:, 1].min()) if len(inlier_pts_s) > 0 else span_y
+        aspect_ratio = max(span_cur_y / max(span_cur_x, 1.0), span_cur_x / max(span_cur_y, 1.0))
+        
+        sensor_type = str(config.get('sensor_type', '') or config.get('pipeline', {}).get('sensor_type', '')).lower()
+        is_pushbroom_sensor = any(s in sensor_type for s in ['tmc', 'ohrc', 'nac', 'pushbroom', 'line'])
+        is_strip = (aspect_ratio >= 1.8) or is_pushbroom_sensor
         
         if jitter_mode == "pushbroom" or (jitter_mode == "auto" and is_strip):
             try:
                 from .tps_transformer import create_pushbroom_jitter_transformer
                 pb_tf = create_pushbroom_jitter_transformer()
-                src_inliers = pts_src[inliers].astype(np.float32)
+                src_inliers = inlier_pts_s.astype(np.float32)
                 ref_inliers = pts_ref[inliers].astype(np.float32)
                 pb_tf.estimateTransformation(src_inliers, ref_inliers)
-                logger.info(f"Fitted Decoupled Along-Track Pushbroom Jitter Spline model ({np.sum(inliers)} inliers)")
-                return pb_tf, inliers
+                logger.info(f"Fitted Decoupled Along-Track Pushbroom Jitter Spline model ({np.sum(inliers)} inliers, aspect_ratio={aspect_ratio:.2f})")
+                return pb_tf, _map_to_full(inliers)
             except Exception as e_pb:
                 logger.warning(f"Pushbroom spline fitting fallback to TPS: {e_pb}")
 
@@ -265,11 +286,11 @@ def estimate_transform(
             matches = [cv2.DMatch(i, i, 0) for i in range(len(src_inliers[0]))]
 
             tps.estimateTransformation(src_inliers, ref_inliers, matches)
-            return tps, inliers
+            return tps, _map_to_full(inliers)
         except Exception as e_tps:
             logger.warning(f"TPS estimation fallback to homography: {e_tps}")
 
-    return H, inliers
+    return H, _map_to_full(inliers)
 
 
 
@@ -676,6 +697,7 @@ def _multipass_refine(
     confidence: float = 0.999,
     tighten_factor: float = 0.65,
     floor_threshold: float = 0.5,
+    covariances: Optional[np.ndarray] = None,
 ) -> tuple:
     """
     Multi-pass refinement: re-estimates homography using only current inliers,
@@ -751,7 +773,7 @@ def _multipass_refine(
 
     # Step 5b: Non-linear Levenberg-Marquardt Huber M-estimator refinement
     if H_refined is not None and np.sum(current_mask) >= 6:
-        H_lm = _levenberg_marquardt_refinement(pts_src, pts_ref, H_refined, current_mask)
+        H_lm = _levenberg_marquardt_refinement(pts_src, pts_ref, H_refined, current_mask, covariances=covariances)
         if H_lm is not None:
             H_refined = H_lm
 
@@ -789,6 +811,25 @@ def _levenberg_marquardt_refinement(
     s = pts_src[inlier_indices].astype(np.float64)
     r = pts_ref[inlier_indices].astype(np.float64)
 
+    # Compute inverse covariance precision weights if covariance matrices are supplied
+    pt_weights = None
+    if covariances is not None:
+        try:
+            covs = np.asarray(covariances, dtype=np.float64)
+            if len(covs) == len(pts_src):
+                covs = covs[inlier_indices]
+            if len(covs) == len(s) and covs.ndim == 3 and covs.shape[1:] == (2, 2):
+                dets = covs[:, 0, 0] * covs[:, 1, 1] - covs[:, 0, 1] * covs[:, 1, 0]
+                dets = np.maximum(dets, 1e-6)
+                # Precision is inversely proportional to patch uncertainty (sqrt of determinant)
+                raw_w = 1.0 / np.sqrt(dets)
+                median_w = float(np.median(raw_w)) if len(raw_w) > 0 else 1.0
+                pt_weights = np.clip(raw_w / max(median_w, 1e-6), 0.2, 5.0)
+                logger.debug(f"[LM Refinement] Covariance weighting active (weights range [{pt_weights.min():.2f}, {pt_weights.max():.2f}])")
+        except Exception as e_cov:
+            logger.debug(f"[LM Refinement] Covariance extraction skipped: {e_cov}")
+            pt_weights = None
+
     # Normalize H so H[2, 2] == 1.0
     if abs(H_init[2, 2]) > 1e-12:
         H_norm = H_init / H_init[2, 2]
@@ -814,6 +855,10 @@ def _levenberg_marquardt_refinement(
 
         err_x = pred_x - r[:, 0]
         err_y = pred_y - r[:, 1]
+
+        if pt_weights is not None:
+            err_x *= pt_weights
+            err_y *= pt_weights
 
         # Interleave residuals [ex0, ey0, ex1, ey1, ...]
         res = np.column_stack([err_x, err_y]).ravel()

@@ -67,3 +67,28 @@ def test_estimate_transform_with_epipolar_config():
 
     assert M_res is not None
     assert int(np.sum(inliers)) >= 15
+
+
+def test_estimate_transform_with_epipolar_pruning_maintains_shape():
+    # Verify that when epipolar filter prunes gross outliers, estimate_transform
+    # returns an inlier mask whose length matches the input length N, preventing index errors.
+    np.random.seed(42)
+    inliers_s = np.random.uniform(50, 800, (40, 2)).astype(np.float32)
+    M = np.array([[1.0, 0.02, 30.0], [-0.02, 1.0, 15.0]], dtype=np.float32)
+    inliers_r = cv2.transform(inliers_s.reshape(-1, 1, 2), M).reshape(-1, 2)
+
+    # Add 10 gross outliers
+    outliers_s = np.random.uniform(100, 700, (10, 2)).astype(np.float32)
+    outliers_r = np.random.uniform(100, 700, (10, 2)).astype(np.float32)
+
+    all_s = np.vstack([inliers_s, outliers_s])
+    all_r = np.vstack([inliers_r, outliers_r])
+    N = len(all_s)
+
+    cfg = {"pipeline": {"epipolar_filter": True, "epipolar_threshold_px": 2.5}}
+    M_res, inliers = estimate_transform(all_s, all_r, use_tps=False, config=cfg)
+
+    assert len(inliers) == N
+    # Must be able to slice the original array without raising IndexError
+    surviving_pts = all_s[inliers]
+    assert len(surviving_pts) > 0

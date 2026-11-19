@@ -1063,6 +1063,23 @@ def run_registration_pipeline(
             f"Ensemble Matching finished: {len(pts_src)} fused matches from {models_succeeded} "
             f"({stats.get('consensus_count', 0)} consensus-boosted)"
         )
+
+        # Extreme GSD resolution disparity handling (e.g. TMC-2 5m vs OHRC 25cm)
+        if (gsd_ratio is not None and (gsd_ratio >= 3.0 or gsd_ratio <= 0.33)) or config.get('pipeline', {}).get('hierarchical_native_tiles', False):
+            try:
+                from .features.tile_matcher import hierarchical_native_tile_match, create_sift_tile_matcher
+                logger.info(f"Applying Hierarchical Native-Resolution Tile Matching (GSD disparity ratio={gsd_ratio:.2f}x)...")
+                sift_tile_fn = create_sift_tile_matcher(config)
+                pts_h_s, pts_h_r, conf_h = hierarchical_native_tile_match(
+                    match_src, match_ref, matcher_fn=sift_tile_fn, tile_size=512, overlap=0.20
+                )
+                if len(pts_h_s) >= 4:
+                    pts_src = np.vstack([pts_src, pts_h_s]) if len(pts_src) > 0 else pts_h_s
+                    pts_ref = np.vstack([pts_ref, pts_h_r]) if len(pts_ref) > 0 else pts_h_r
+                    confidences = np.concatenate([confidences, conf_h]) if len(confidences) > 0 else conf_h
+                    logger.info(f"Hierarchical native tile matching added {len(pts_h_s)} scale-invariant correspondences")
+            except Exception as e_h:
+                logger.warning(f"Hierarchical native tile matching fallback: {e_h}")
     else:
         # --- Tile-based matching for better spatial coverage ---
         # Note: RoMa v2 is a dense global matcher that handles spatial coverage natively,
@@ -1237,8 +1254,10 @@ def run_registration_pipeline(
             except Exception as e_sa:
                 logger.debug(f"Soft-argmax refinement fallback: {e_sa}")
 
-        # Re-estimate final transform with refined points
-        transform, refined_mask = estimate_transform(inliers_src, inliers_ref, use_tps=use_tps, config=config)
+        # Re-estimate final transform with refined points and inverse covariance precision weighting
+        transform, refined_mask = estimate_transform(
+            inliers_src, inliers_ref, use_tps=use_tps, config=config, covariances=inlier_covs
+        )
         # Update inlier sets to only those surviving the re-estimation
         if refined_mask is not None and np.sum(refined_mask) >= 4:
             inliers_src = inliers_src[refined_mask]

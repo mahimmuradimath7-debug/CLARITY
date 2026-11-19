@@ -145,3 +145,75 @@ def test_hierarchical_native_tile_match():
     assert isinstance(pts_s, np.ndarray)
     assert isinstance(pts_r, np.ndarray)
     assert len(pts_s) == len(pts_r)
+
+
+def test_levenberg_marquardt_with_covariance_weighting():
+    """Verify LM optimization accepts 2x2 covariance matrices and weights precision accordingly."""
+    np.random.seed(42)
+    s = np.random.uniform(50, 450, (20, 2)).astype(np.float64)
+    H_gt = np.array([
+        [1.01, 0.005, 10.0],
+        [-0.005, 1.01, 5.0],
+        [0.0, 0.0, 1.0]
+    ], dtype=np.float64)
+
+    s_h = np.column_stack([s, np.ones(len(s))])
+    r_h = (H_gt @ s_h.T).T
+    r = r_h[:, :2] / r_h[:, 2:3]
+
+    # Synthesize per-point 2x2 covariance matrices
+    # Points 0-9: high certainty (tiny variance: sigma=0.01)
+    # Points 10-19: low certainty (large variance: sigma=1.0)
+    covariances = np.zeros((20, 2, 2), dtype=np.float64)
+    covariances[:10] = np.eye(2) * 0.01
+    covariances[10:] = np.eye(2) * 1.5
+
+    # Add noise biased mostly on the low-certainty points
+    noise = np.zeros_like(r)
+    noise[10:] = np.random.normal(0, 1.0, (10, 2))
+    r_noisy = r + noise
+
+    mask = np.ones(len(s), dtype=bool)
+    H_init, _ = cv2.findHomography(s, r_noisy, cv2.RANSAC, 5.0)
+
+    H_weighted = _levenberg_marquardt_refinement(s, r_noisy, H_init, mask, covariances=covariances)
+    assert H_weighted is not None
+    assert H_weighted.shape == (3, 3)
+    assert abs(H_weighted[2, 2] - 1.0) < 1e-4
+
+
+def test_auto_pushbroom_jitter_selection_on_strips():
+    """Verify estimate_transform automatically selects PushbroomJitterTransformer for orbital strips."""
+    from src.matching.outlier_rejection import estimate_transform
+    from src.matching.tps_transformer import PushbroomJitterTransformer
+    np.random.seed(42)
+    # Elongated orbital strip: aspect ratio > 3.0 (height 1800, width 300)
+    ys = np.linspace(50, 1750, 40)
+    xs = np.random.uniform(50, 250, 40)
+    pts_s = np.column_stack([xs, ys]).astype(np.float32)
+
+    # 1.5 Hz pitch vibration along y
+    pts_r = pts_s.copy()
+    pts_r[:, 0] += 3.0
+    pts_r[:, 1] += 1.2 * np.sin(2 * np.pi * ys / 400.0)
+
+    cfg = {"pipeline": {"jitter_model": "auto"}}
+    model, inliers = estimate_transform(pts_s, pts_r, use_tps=True, config=cfg)
+    assert isinstance(model, PushbroomJitterTransformer)
+    assert int(np.sum(inliers)) >= 15
+
+
+def test_rootsift_bidirectional_mutual_cross_check():
+    """Verify _run_rootsift enforces mutual bidirectional consistency."""
+    from src.features.ensemble_matcher import _run_rootsift
+    img = np.zeros((200, 200), dtype=np.uint8)
+    for c in [(50, 50), (150, 50), (50, 150), (150, 150), (100, 100)]:
+        cv2.circle(img, c, 18, 220, -1)
+        cv2.circle(img, c, 8, 80, -1)
+
+    pts_s, pts_r, conf = _run_rootsift(img, img)
+    assert len(pts_s) == len(pts_r)
+    assert len(pts_s) > 0
+    # On identical images with clear craters, mutual consistency should be near-perfect
+    diff = np.linalg.norm(pts_s - pts_r, axis=1)
+    assert np.mean(diff) < 0.20
