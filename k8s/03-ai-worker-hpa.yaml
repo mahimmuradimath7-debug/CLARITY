@@ -1,0 +1,90 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: clarity-ai-worker
+  namespace: clarity-lunar
+  labels:
+    app: clarity-ai-worker
+    tier: compute
+    engines: roma-v2-loftr-rootsift-yolo11-rift2
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: clarity-ai-worker
+  template:
+    metadata:
+      labels:
+        app: clarity-ai-worker
+        tier: compute
+    spec:
+      containers:
+        - name: super-ensemble-matcher
+          image: clarity-lunar:latest
+          imagePullPolicy: IfNotPresent
+          command: ["python", "run_backend.py", "--host", "0.0.0.0", "--port", "8001"]
+          ports:
+            - containerPort: 8001
+              name: http-worker
+          env:
+            - name: BACKEND_PORT
+              value: "8001"
+          envFrom:
+            - configMapRef:
+                name: clarity-config
+          readinessProbe:
+            httpGet:
+              path: /api/v1/health
+              port: 8001
+            initialDelaySeconds: 10
+            periodSeconds: 15
+          resources:
+            requests:
+              cpu: "1000m"
+              memory: "3Gi"
+            limits:
+              cpu: "4000m"
+              memory: "8Gi"
+              # Uncomment on GPU nodes (GKE / EKS / bare-metal NVIDIA):
+              # nvidia.com/gpu: "1"
+          volumeMounts:
+            - name: lunar-data
+              mountPath: /app/data
+      volumes:
+        - name: lunar-data
+          persistentVolumeClaim:
+            claimName: clarity-data-pvc
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: clarity-ai-worker-svc
+  namespace: clarity-lunar
+spec:
+  type: ClusterIP
+  selector:
+    app: clarity-ai-worker
+  ports:
+    - name: http-worker
+      port: 8001
+      targetPort: 8001
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: clarity-ai-worker-hpa
+  namespace: clarity-lunar
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: clarity-ai-worker
+  minReplicas: 1
+  maxReplicas: 4
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: 70

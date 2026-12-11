@@ -62,7 +62,7 @@ def render_history_tab(history_mgr: HistoryManager) -> None:
                 <span class="step-number">01</span>
                 <div>
                     <div class="step-title">Persistent Registration Audit Trail</div>
-                    <div style="font-size: 0.82rem; color: #CBD5E1;">Historical log of run telemetry, sub-pixel RMSE metrics, and algorithm performance benchmarks.</div>
+                    <div style="font-size: 0.82rem; color: rgba(73, 77, 95, 0.78);">Historical log of run telemetry, sub-pixel RMSE metrics, and algorithm performance benchmarks.</div>
                 </div>
             </div>
             """, unsafe_allow_html=True)
@@ -175,7 +175,7 @@ def render_history_tab(history_mgr: HistoryManager) -> None:
                 <span class="step-number">02</span>
                 <div>
                     <div class="step-title">FastAPI Backend Cloud Job Vault</div>
-                    <div style="font-size: 0.82rem; color: #CBD5E1;">Inspect, manage, and download certified telemetry and rasters from remote asynchronous execution workers.</div>
+                    <div style="font-size: 0.82rem; color: rgba(73, 77, 95, 0.78);">Inspect, manage, and download certified telemetry and rasters from remote asynchronous execution workers.</div>
                 </div>
             </div>
             """, unsafe_allow_html=True)

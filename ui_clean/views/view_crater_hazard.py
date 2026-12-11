@@ -121,11 +121,12 @@ def render() -> None:
     # ---------------- 3. VISUAL INSPECTION STUDIO TABS ----------------
     st.subheader("Visual inspection & landing site selection studio", anchor=False)
 
-    t1, t2, t3, t4 = st.tabs([
+    t1, t2, t3, t4, t5 = st.tabs([
         ":material/target: YOLO11 + SAM 2 Crater Segmentation",
         ":material/flight_land: Autonomous Landing Site Selection",
         ":material/warning: Multi-Factor Hazard Heatmap",
-        ":material/analytics: Crater Morphometry & Depth Analysis",
+        ":material/analytics: Crater Morphometry & Shadow Physics",
+        ":material/route: Rover Safe Traverse",
     ])
 
     with t1:
@@ -246,7 +247,7 @@ def render() -> None:
                 y=ax_m,
                 z=slope,
                 contours=dict(start=max_safe_slope, end=max_safe_slope, size=1, coloring="none"),
-                line=dict(color="#38BDF8", width=2),
+                line=dict(color="#8458B3", width=2),
                 name=f"Safe Limit ({max_safe_slope}°)",
             )
             fig_slope.add_contour(
@@ -254,7 +255,7 @@ def render() -> None:
                 y=ax_m,
                 z=slope,
                 contours=dict(start=15.0, end=15.0, size=1, coloring="none"),
-                line=dict(color="#EF4444", width=2.5, dash="dash"),
+                line=dict(color="#6F46A0", width=2.5, dash="dash"),
                 name="Abort Ceiling (15°)",
             )
             fig_slope.update_layout(
@@ -262,7 +263,7 @@ def render() -> None:
                 margin=dict(l=0, r=0, t=10, b=0),
                 paper_bgcolor="rgba(0,0,0,0)",
                 plot_bgcolor="rgba(0,0,0,0)",
-                font=dict(color="#F8FAFC"),
+                font=dict(color="#494D5F"),
                 xaxis_title="X (m)",
                 yaxis_title="Y (m)",
             )
@@ -285,8 +286,8 @@ def render() -> None:
                     mode="markers+text",
                     text=[s["site_id"] for s in ranked_sites],
                     textposition="top center",
-                    textfont=dict(color="#FFFFFF", size=11),
-                    marker=dict(size=12, color="#10B981", symbol="circle-open", line=dict(width=2, color="#10B981")),
+                    textfont=dict(color="#494D5F", size=11),
+                    marker=dict(size=12, color="#8458B3", symbol="circle-open", line=dict(width=2, color="#8458B3")),
                     name="Candidate Sites",
                 ))
             fig_safety.update_layout(
@@ -294,7 +295,7 @@ def render() -> None:
                 margin=dict(l=0, r=0, t=10, b=0),
                 paper_bgcolor="rgba(0,0,0,0)",
                 plot_bgcolor="rgba(0,0,0,0)",
-                font=dict(color="#F8FAFC"),
+                font=dict(color="#494D5F"),
                 xaxis_title="X (m)",
                 yaxis_title="Y (m)",
             )
@@ -302,10 +303,18 @@ def render() -> None:
 
     with t4:
         st.caption(
-            "Empirical crater morphometric distribution comparing measured physical depth vs. diameter against the Pike (1977) lunar scaling law."
+            "Empirical crater morphometric distribution comparing DEM depth vs. independent shadow-length trigonometry "
+            "(h = L·tan θ) and the Pike (1977) lunar scaling law."
         )
         if craters:
-            df_cr = pd.DataFrame(craters)
+            craters_verified, shadow_telem = services.run_shadow_depth_verification(ref, craters, gsd_m=GSD_REF)
+            st.info(
+                f":material/wb_sunny: **Independent Shadow Physics Calibration:** Sun Azimuth **{shadow_telem['sun_az_deg']}°**, "
+                f"Sun Elevation **{shadow_telem['sun_el_deg']}°** | "
+                f"Shadow-verified craters: **{shadow_telem['verified_craters']}**"
+                + (f" | Mean Shadow/DEM depth ratio: **{shadow_telem['mean_shadow_to_dem_ratio']}**" if shadow_telem.get("mean_shadow_to_dem_ratio") else "")
+            )
+            df_cr = pd.DataFrame(craters_verified)
             col_sc, col_hist = st.columns([1.5, 1])
 
             with col_sc:
@@ -333,7 +342,7 @@ def render() -> None:
                     x=d_vals,
                     y=pike_depth,
                     mode="lines",
-                    line=dict(color="#EF4444", dash="dash", width=2),
+                    line=dict(color="#6F46A0", dash="dash", width=2),
                     name="Pike (1977) Lunar Simple Crater Model",
                 ))
                 fig_morph.update_layout(
@@ -343,7 +352,7 @@ def render() -> None:
                     yaxis_title="Crater Depth d (metres)",
                     paper_bgcolor="rgba(0,0,0,0)",
                     plot_bgcolor="rgba(0,0,0,0)",
-                    font=dict(color="#F8FAFC"),
+                    font=dict(color="#494D5F"),
                 )
                 st.plotly_chart(fig_morph, width="stretch")
 
@@ -364,7 +373,7 @@ def render() -> None:
                     name="Crater Circularity",
                 ))
                 # Add theoretical circle baseline C = 1.0
-                fig_circ.add_hline(y=1.0, line_dash="dot", line_color="#94A3B8", annotation_text="Ideal Circle (C=1.0)")
+                fig_circ.add_hline(y=1.0, line_dash="dot", line_color="#494D5F", annotation_text="Ideal Circle (C=1.0)")
                 fig_circ.update_layout(
                     height=320,
                     margin=dict(l=0, r=0, t=10, b=0),
@@ -372,19 +381,26 @@ def render() -> None:
                     yaxis_title="Circularity Index C = 4πA/P²",
                     paper_bgcolor="rgba(0,0,0,0)",
                     plot_bgcolor="rgba(0,0,0,0)",
-                    font=dict(color="#F8FAFC"),
+                    font=dict(color="#494D5F"),
                 )
                 st.plotly_chart(fig_circ, width="stretch")
 
             # Crater Telemetry Table with SAM 2 Polygon Geometry
             st.markdown("##### Detailed Crater Morphometry & SAM 2 Geometry")
-            display_cols = ["id", "diameter_m", "depth_m", "depth_diam_ratio", "circularity", "ellipticity", "area_m2", "perimeter_m", "rim_slope", "hazard_level", "segmentation_engine"]
+            display_cols = [
+                "id", "diameter_m", "depth_m", "shadow_length_px", "shadow_depth_m",
+                "physics_agreement_pct", "depth_diam_ratio", "circularity", "ellipticity",
+                "area_m2", "perimeter_m", "rim_slope", "hazard_level", "segmentation_engine"
+            ]
             available_cols = [c for c in display_cols if c in df_cr.columns]
             df_table = df_cr[available_cols].copy()
             col_rename = {
                 "id": "ID",
                 "diameter_m": "Diameter (m)",
-                "depth_m": "Depth (m)",
+                "depth_m": "DEM Depth (m)",
+                "shadow_length_px": "Shadow (px)",
+                "shadow_depth_m": "Shadow Depth (m)",
+                "physics_agreement_pct": "Physics Match (%)",
                 "depth_diam_ratio": "d/D Ratio",
                 "circularity": "Circularity (C)",
                 "ellipticity": "Ellipticity (b/a)",
@@ -399,7 +415,7 @@ def render() -> None:
 
             # GeoJSON & CSV Downloads for QGIS & GIS Tools
             c_g1, c_g2, _ = st.columns([1.2, 1.2, 1.6])
-            geojson_str = services.export_craters_geojson(craters, gsd_m=GSD_REF)
+            geojson_str = services.export_craters_geojson(craters_verified, gsd_m=GSD_REF)
             c_g1.download_button(
                 "Export crater polygons (GeoJSON)",
                 data=geojson_str.encode("utf-8"),
@@ -414,8 +430,99 @@ def render() -> None:
                 file_name="lunar_crater_morphometry.csv",
                 mime="text/csv",
                 icon=":material/data_object:",
-                help="Complete morphometry table including SAM 2 perimeters, areas, and Pike scaling.",
+                help="Complete morphometry table including SAM 2 perimeters, shadow depths, and Pike scaling.",
             )
+
+    with t5:
+        st.caption(
+            "Computes the minimum-energy 8-connected A* rover traverse path between any certified landing site "
+            "and target science crater while avoiding steep slopes and crater exclusion zones."
+        )
+        n_dem_r, n_dem_c = z.shape[:2]
+        rp1, rp2, rp3 = st.columns(3)
+
+        site_labels = [f"{s['site_id']} ({s['x_m']:.0f}m, {s['y_m']:.0f}m)" for s in ranked_sites] if ranked_sites else ["Center (240m, 240m)"]
+        sel_start = rp1.selectbox("Start landing site", range(len(site_labels)), format_func=lambda i: site_labels[i], key="trav_start_sel")
+
+        if ranked_sites:
+            start_xy_dem = (int(ranked_sites[sel_start]["c_dem"]), int(ranked_sites[sel_start]["r_dem"]))
+        else:
+            start_xy_dem = (n_dem_c // 4, n_dem_r // 4)
+
+        target_craters = craters[:10] if craters else []
+        crater_labels = [
+            f"Crater #{c.get('id', i+1)} (D={c.get('diameter_m', 20):.0f}m)"
+            for i, c in enumerate(target_craters)
+        ] + ["Far Science Corner"]
+        sel_goal = rp2.selectbox("Target science ROI", range(len(crater_labels)), format_func=lambda i: crater_labels[i], key="trav_goal_sel")
+
+        if target_craters and sel_goal < len(target_craters):
+            gc_ref = target_craters[sel_goal]
+            sx_img_to_dem = n_dem_c / max(1.0, float(ref.shape[1]))
+            sy_img_to_dem = n_dem_r / max(1.0, float(ref.shape[0]))
+            # Target crater outer rim rather than deep floor center
+            g_x = int(np.clip(round((float(gc_ref["cx"]) - float(gc_ref["r"]) * 1.15) * sx_img_to_dem), 1, n_dem_c - 2))
+            g_y = int(np.clip(round(float(gc_ref["cy"]) * sy_img_to_dem), 1, n_dem_r - 2))
+            goal_xy_dem = (g_x, g_y)
+        else:
+            goal_xy_dem = (int(n_dem_c * 0.85), int(n_dem_r * 0.85))
+
+        rover_max_slope = rp3.slider("Rover max traversable slope (°)", 8.0, 22.0, float(max_safe_slope), 1.0, key="trav_slope_lim")
+
+        trav = services.run_rover_traverse(
+            dem=z,
+            start_xy_px=start_xy_dem,
+            goal_xy_px=goal_xy_dem,
+            ref_img=ref,
+            gsd_m=DEM_SPACING,
+            max_slope_deg=rover_max_slope,
+            craters=craters,
+            safety_map=safety_map,
+        )
+
+        tk1, tk2, tk3, tk4 = st.columns(4)
+        tk1.metric("Route status", "SAFE & FEASIBLE" if trav["feasible"] else "CONTINGENCY RELAXED", border=True)
+        tk2.metric("Traverse distance", f"{trav['total_distance_m']:.1f} m", f"Detour {trav['detour_ratio']}x", border=True)
+        tk3.metric("Max path slope", f"{trav['max_slope_deg']:.1f}°", f"Mean {trav['mean_slope_deg']:.1f}°", border=True)
+        tk4.metric("Cumulative climb", f"+{trav['elevation_gain_m']:.1f} m", f"-{trav['elevation_loss_m']:.1f} m", border=True)
+
+        tv1, tv2 = st.columns([1.4, 1.2])
+        with tv1:
+            st.image(trav["overlay_img"], caption="Autonomous A* Rover Trajectory & Crater Exclusion Barriers", width="stretch")
+        with tv2:
+            fig_tr = go.Figure()
+            fig_tr.add_trace(go.Scatter(
+                x=trav["distance_profile_m"],
+                y=trav["elevation_profile"],
+                name="Elevation (m)",
+                line=dict(color="#8458B3", width=2),
+            ))
+            fig_tr.add_trace(go.Scatter(
+                x=trav["distance_profile_m"],
+                y=trav["slope_profile"],
+                name="Slope (°)",
+                yaxis="y2",
+                line=dict(color="#A0D2EB", width=1.8, dash="dot"),
+            ))
+            fig_tr.update_layout(
+                height=340,
+                margin=dict(l=0, r=0, t=20, b=0),
+                xaxis_title="Traverse distance (m)",
+                yaxis=dict(title="Elevation (m)"),
+                yaxis2=dict(title="Slope (°)", overlaying="y", side="right"),
+                paper_bgcolor="rgba(0,0,0,0)",
+                plot_bgcolor="rgba(0,0,0,0)",
+                font=dict(color="#494D5F"),
+            )
+            st.plotly_chart(fig_tr, width="stretch")
+
+        st.download_button(
+            "Export rover trajectory (GeoJSON)",
+            data=trav["geojson"].encode("utf-8"),
+            file_name="lunar_rover_traverse.geojson",
+            mime="application/geo+json",
+            icon=":material/download:",
+        )
 
     # ---------------- 4. RANKED CANDIDATE SITES TABLE ----------------
     with st.container(border=True):

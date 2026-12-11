@@ -9,6 +9,7 @@ NAV = [
     "03  3D topography & DEM",
     "04  Crater & hazard AI",
     "05  Evaluation & benchmarks",
+    "06  Multi-scene & navigation",
 ]
 
 PRESETS = {

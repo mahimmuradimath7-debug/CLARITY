@@ -45,7 +45,7 @@ def render_3d_tab(available_images: list = None) -> None:
             <span class="step-number">01</span>
             <div>
                 <div class="step-title">3D Topography &amp; Digital Elevation Model Generation</div>
-                <div style="font-size: 0.82rem; color: #CBD5E1;">Synthesize dense 3D point clouds and topographical maps from registered stereo pairs.</div>
+                <div style="font-size: 0.82rem; color: rgba(73, 77, 95, 0.78);">Synthesize dense 3D point clouds and topographical maps from registered stereo pairs.</div>
             </div>
         </div>
         """, unsafe_allow_html=True)
@@ -102,47 +102,47 @@ def render_3d_tab(available_images: list = None) -> None:
 
         if is_auto_bound:
             st.markdown(f"""
-            <div style="background: linear-gradient(135deg, rgba(6, 214, 160, 0.14) 0%, rgba(14, 165, 233, 0.09) 100%); 
-                        border: 1px solid rgba(6, 214, 160, 0.5); 
+            <div style="background: linear-gradient(135deg, rgba(160, 210, 235, 0.28) 0%, rgba(208, 189, 244, 0.30) 100%); 
+                        border: 1px solid rgba(208, 189, 244, 0.50); 
                         border-radius: 12px; 
                         padding: 16px 20px; 
                         margin-bottom: 18px;
-                        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);">
+                        box-shadow: 0 4px 20px rgba(132, 88, 179, 0.14);">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
                     <div style="display: flex; align-items: center; gap: 8px;">
                         <span style="font-size: 1.15rem;">⚡</span>
-                        <span style="font-weight: 800; font-size: 1.0rem; color: #06D6A0; letter-spacing: 0.03em;">
+                        <span style="font-weight: 800; font-size: 1.0rem; color: #8458B3; letter-spacing: 0.03em;">
                             Zero-Friction Registration-to-3D Auto-Binding: ACTIVE
                         </span>
                     </div>
-                    <span style="background: rgba(6, 214, 160, 0.22); border: 1px solid #06D6A0; color: #06D6A0; font-size: 0.72rem; font-weight: 700; padding: 4px 12px; border-radius: 20px; text-transform: uppercase;">
+                    <span style="background: #8458B3; border: 1px solid #8458B3; color: #FFFFFF; font-size: 0.72rem; font-weight: 700; padding: 4px 12px; border-radius: 20px; text-transform: uppercase;">
                         🟢 In-Memory Locked
                     </span>
                 </div>
-                <div style="font-size: 0.82rem; color: #CBD5E1; line-height: 1.5; margin-bottom: 12px;">
+                <div style="font-size: 0.82rem; color: #494D5F; line-height: 1.5; margin-bottom: 12px;">
                     Active stereo scenes and <strong>{n_inliers:,} verified tie-points</strong> from Single Scene Registration (Tab 1) are preserved in session memory. 
                     Click <strong>"Start Background 3D Mapping"</strong> immediately without downloading or re-uploading any files.
                 </div>
-                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; background: rgba(11, 15, 25, 0.6); padding: 10px 14px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.06);">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; background: #FFFFFF; padding: 10px 14px; border-radius: 8px; border: 1px solid rgba(208, 189, 244, 0.50);">
                     <div>
-                        <div style="font-size: 0.68rem; color: #94A3B8; text-transform: uppercase; font-weight: 600;">Left Stereo Target</div>
-                        <div style="font-size: 0.8rem; color: #F8FAFC; font-weight: 600; text-overflow: ellipsis; overflow: hidden; white-space: nowrap;">{src_name}</div>
-                        <div style="font-size: 0.7rem; color: #38BDF8;">{img_s.shape[1]} × {img_s.shape[0]} px</div>
+                        <div style="font-size: 0.68rem; color: rgba(73, 77, 95, 0.78); text-transform: uppercase; font-weight: 600;">Left Stereo Target</div>
+                        <div style="font-size: 0.8rem; color: #494D5F; font-weight: 600; text-overflow: ellipsis; overflow: hidden; white-space: nowrap;">{src_name}</div>
+                        <div style="font-size: 0.7rem; color: #8458B3;">{img_s.shape[1]} × {img_s.shape[0]} px</div>
                     </div>
                     <div>
-                        <div style="font-size: 0.68rem; color: #94A3B8; text-transform: uppercase; font-weight: 600;">Right Stereo Anchor</div>
-                        <div style="font-size: 0.8rem; color: #F8FAFC; font-weight: 600; text-overflow: ellipsis; overflow: hidden; white-space: nowrap;">{ref_name}</div>
-                        <div style="font-size: 0.7rem; color: #38BDF8;">{img_r.shape[1]} × {img_r.shape[0]} px</div>
+                        <div style="font-size: 0.68rem; color: rgba(73, 77, 95, 0.78); text-transform: uppercase; font-weight: 600;">Right Stereo Anchor</div>
+                        <div style="font-size: 0.8rem; color: #494D5F; font-weight: 600; text-overflow: ellipsis; overflow: hidden; white-space: nowrap;">{ref_name}</div>
+                        <div style="font-size: 0.7rem; color: #8458B3;">{img_r.shape[1]} × {img_r.shape[0]} px</div>
                     </div>
                     <div>
-                        <div style="font-size: 0.68rem; color: #94A3B8; text-transform: uppercase; font-weight: 600;">Verified Tie-Points</div>
-                        <div style="font-size: 0.82rem; color: #06D6A0; font-weight: 700;">🎯 {n_inliers:,} Inliers Auto-Bound</div>
-                        <div style="font-size: 0.7rem; color: #94A3B8;">Auto-seeded disparity</div>
+                        <div style="font-size: 0.68rem; color: rgba(73, 77, 95, 0.78); text-transform: uppercase; font-weight: 600;">Verified Tie-Points</div>
+                        <div style="font-size: 0.82rem; color: #8458B3; font-weight: 700;">🎯 {n_inliers:,} Inliers Auto-Bound</div>
+                        <div style="font-size: 0.7rem; color: rgba(73, 77, 95, 0.78);">Auto-seeded disparity</div>
                     </div>
                     <div>
-                        <div style="font-size: 0.68rem; color: #94A3B8; text-transform: uppercase; font-weight: 600;">Registration Grade</div>
-                        <div style="font-size: 0.82rem; color: #F8FAFC; font-weight: 700;">Grade {qc_grade}</div>
-                        <div style="font-size: 0.7rem; color: #A78BFA;">{f'RMSE: {rmse_val:.3f} px' if rmse_val is not None else method_label}</div>
+                        <div style="font-size: 0.68rem; color: rgba(73, 77, 95, 0.78); text-transform: uppercase; font-weight: 600;">Registration Grade</div>
+                        <div style="font-size: 0.82rem; color: #494D5F; font-weight: 700;">Grade {qc_grade}</div>
+                        <div style="font-size: 0.7rem; color: #6F46A0;">{f'RMSE: {rmse_val:.3f} px' if rmse_val is not None else method_label}</div>
                     </div>
                 </div>
             </div>
@@ -353,8 +353,8 @@ def render_3d_tab(available_images: list = None) -> None:
                 # 1. 3D Photogrammetric Quality Control
                 qc_metrics = evaluate_dem_qc(dem_full, gsd_m=5.0)
                 st.markdown("""
-                <div style="background: rgba(15, 23, 42, 0.7); border: 1px solid rgba(59, 130, 246, 0.2); border-radius: 10px; padding: 12px 16px; margin: 16px 0 12px 0;">
-                    <span style="font-size: 0.85rem; font-weight: 700; color: #38BDF8;">📊 3D Photogrammetric Quality &amp; Terrain Telemetry</span>
+                <div style="background: #FFFFFF; border: 1px solid rgba(208, 189, 244, 0.50); border-radius: 10px; padding: 12px 16px; margin: 16px 0 12px 0; box-shadow: 0 2px 10px rgba(132, 88, 179, 0.10);">
+                    <span style="font-size: 0.85rem; font-weight: 700; color: #8458B3;">📊 3D Photogrammetric Quality &amp; Terrain Telemetry</span>
                 </div>
                 """, unsafe_allow_html=True)
                 
@@ -374,7 +374,7 @@ def render_3d_tab(available_images: list = None) -> None:
 
                 with v_tab0:
                     st.markdown("""
-                    <div style="font-size:0.86rem; color:#CBD5E1; margin-bottom:12px;">
+                    <div style="font-size:0.86rem; color:#494D5F; margin-bottom:12px;">
                         Headless physical photorealistic render powered by <strong>Blender 5.2 LTS</strong>. Simulates physical solar illumination angles, Hapke regolith surface scattering, and draped Chandrayaan orbital imagery.
                     </div>
                     """, unsafe_allow_html=True)
@@ -536,8 +536,9 @@ def render_3d_tab(available_images: list = None) -> None:
                         ),
                         height=660,
                         margin=dict(l=10, r=10, t=40, b=10),
-                        paper_bgcolor="rgba(11, 15, 25, 0)",
-                        plot_bgcolor="rgba(11, 15, 25, 0)"
+                        paper_bgcolor="rgba(0, 0, 0, 0)",
+                        plot_bgcolor="rgba(0, 0, 0, 0)",
+                        font=dict(color="#494D5F"),
                     )
                     st.plotly_chart(fig, width="stretch")
 
@@ -548,7 +549,7 @@ def render_3d_tab(available_images: list = None) -> None:
                 with v_tab3:
                     uncertainty = compute_dem_uncertainty_map(np.maximum(dem_full, 0.5), 20000.0, 93300.0, 5.0)
                     fig_unc = go.Figure(data=go.Heatmap(z=uncertainty, colorscale="Thermal", colorbar=dict(title="σ_Z (m)")))
-                    fig_unc.update_layout(title="Per-Pixel Elevation Uncertainty (σ_Z in metres via Error Propagation)", template="plotly_dark", height=500)
+                    fig_unc.update_layout(title="Per-Pixel Elevation Uncertainty (σ_Z in metres via Error Propagation)", template="plotly_white", height=500, font=dict(color="#494D5F"), paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)")
                     st.plotly_chart(fig_unc, width="stretch")
 
                 # 3. Scientific 3D Exports
@@ -639,11 +640,11 @@ def render_3d_tab(available_images: list = None) -> None:
 
                 st.write("")
                 st.markdown("""
-                <div style="background: rgba(14, 23, 48, 0.65); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid rgba(56, 189, 248, 0.25); border-radius: 12px; padding: 14px 18px; margin-top: 10px; box-shadow: 0 4px 18px rgba(0,0,0,0.35);">
+                <div style="background: #FFFFFF; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid rgba(208, 189, 244, 0.50); border-radius: 12px; padding: 14px 18px; margin-top: 10px; box-shadow: 0 4px 18px rgba(132, 88, 179, 0.14);">
                     <div style="display: flex; align-items: center; justify-content: space-between;">
                         <div>
-                            <span style="font-weight: 700; color: #38BDF8; font-size: 0.95rem;">🪐 Blender 5.2 Direct 3D Bridge</span>
-                            <div style="font-size: 0.78rem; color: #CBD5E1; margin-top: 2px;">
+                            <span style="font-weight: 700; color: #8458B3; font-size: 0.95rem;">🪐 Blender 5.2 Direct 3D Bridge</span>
+                            <div style="font-size: 0.78rem; color: rgba(73, 77, 95, 0.78); margin-top: 2px;">
                                 One-click photorealistic lunar terrain visualization in Blender with scientific 65° low-angle lighting &amp; orbital camera.
                             </div>
                         </div>

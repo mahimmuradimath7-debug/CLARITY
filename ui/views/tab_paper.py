@@ -23,22 +23,22 @@ def get_cached_paper_reference_dataframe():
 def render_paper_tab() -> None:
     """Render the Research Benchmark & Paper Replication view."""
 st.markdown("""
-<div style="background: linear-gradient(135deg, rgba(15,23,42,0.95), rgba(11,22,40,0.98)); border: 1px solid rgba(56,189,248,0.3); border-radius: 14px; padding: 20px 24px; margin-bottom: 20px; box-shadow: 0 8px 32px rgba(0,0,0,0.5);">
+<div style="background: linear-gradient(180deg, #A0D2EB 0%, #D0BDF4 50%, #8458B3 100%); border: 1px solid rgba(208,189,244,0.50); border-radius: 14px; padding: 20px 24px; margin-bottom: 20px; box-shadow: 0 8px 32px rgba(132,88,179,0.22);">
     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
         <div>
-            <span class="telemetry-pill" style="background:rgba(56,189,248,0.15); border-color:rgba(56,189,248,0.4); color:#38BDF8; font-weight:700;">
+            <span class="telemetry-pill" style="background:#FFFFFF; border-color:rgba(208,189,244,0.50); color:#8458B3; font-weight:700;">
                 ISRO / SAC RESEARCH REPLICATION SUITE • CHANDRAYAAN-2
             </span>
-            <h2 style="font-family:'Inter',sans-serif; font-size:1.5rem; font-weight:700; color:#FFFFFF; margin:8px 0 4px 0; letter-spacing:-0.015em;">
+            <h2 style="font-family:'Inter',sans-serif; font-size:1.5rem; font-weight:700; color:#494D5F; margin:8px 0 4px 0; letter-spacing:-0.015em;">
                 📊 Comparative Analysis of Lunar Image Registration Algorithms
             </h2>
-            <div style="font-size:0.85rem; color:#94A3B8;">
+            <div style="font-size:0.85rem; color:#494D5F;">
                 Empirical verification of <b>SuperGlue, RIFT2, ASIFT, AKAZE, and SIFT</b> across multi-sensor lunar datasets: <b>OHRC ↔ NAC, IIRS ↔ WAC, DFSAR ↔ SELENE</b>.
             </div>
         </div>
-        <div style="text-align:right;">
-            <span style="font-size:0.75rem; color:#A0C0E0; font-family:'JetBrains Mono',monospace;">ISRO BENCHMARK SPEC</span><br>
-            <span style="font-family:'Inter',sans-serif; font-size:1.05rem; font-weight:700; color:#38BDF8;">Table 3 Certified</span>
+        <div style="text-align:right; background:rgba(255,255,255,0.92); padding:8px 14px; border-radius:10px; border:1px solid rgba(208,189,244,0.50);">
+            <span style="font-size:0.75rem; color:#494D5F; font-family:'JetBrains Mono',monospace;">ISRO BENCHMARK SPEC</span><br>
+            <span style="font-family:'Inter',sans-serif; font-size:1.05rem; font-weight:700; color:#8458B3;">Table 3 Certified</span>
         </div>
     </div>
 </div>
@@ -50,32 +50,32 @@ with kpi1:
     st.markdown("""
     <div class="metric-card">
         <div class="metric-label">🥇 Best Overall Algorithm</div>
-        <div class="metric-value" style="color:#06D6A0;">SuperGlue</div>
-        <div style="font-size:0.75rem; color:#94A3B8; margin-top:4px;">Total RMSE <b>0.847 px</b> (3.81s)</div>
+        <div class="metric-value" style="color:#8458B3;">SuperGlue</div>
+        <div style="font-size:0.75rem; color:rgba(73,77,95,0.78); margin-top:4px;">Total RMSE <b>0.847 px</b> (3.81s)</div>
     </div>
     """, unsafe_allow_html=True)
 with kpi2:
     st.markdown("""
     <div class="metric-card">
         <div class="metric-label">🛡️ Polar & SAR Reliability</div>
-        <div class="metric-value" style="color:#38BDF8;">100%</div>
-        <div style="font-size:0.75rem; color:#94A3B8; margin-top:4px;">Only SuperGlue succeeded in all 6/6 tests</div>
+        <div class="metric-value" style="color:#8458B3;">100%</div>
+        <div style="font-size:0.75rem; color:rgba(73,77,95,0.78); margin-top:4px;">Only SuperGlue succeeded in all 6/6 tests</div>
     </div>
     """, unsafe_allow_html=True)
 with kpi3:
     st.markdown("""
     <div class="metric-card">
         <div class="metric-label">🥈 Cross-Modal Runner-Up</div>
-        <div class="metric-value" style="color:#A78BFA;">RIFT2</div>
-        <div style="font-size:0.75rem; color:#94A3B8; margin-top:4px;">Phase Congruency + MIM descriptor</div>
+        <div class="metric-value" style="color:#6F46A0;">RIFT2</div>
+        <div style="font-size:0.75rem; color:rgba(73,77,95,0.78); margin-top:4px;">Phase Congruency + MIM descriptor</div>
     </div>
     """, unsafe_allow_html=True)
 with kpi4:
     st.markdown("""
     <div class="metric-card">
         <div class="metric-label">⚠️ Classical Matcher Trap</div>
-        <div class="metric-value" style="color:#EF4444;">0 Matches</div>
-        <div style="font-size:0.75rem; color:#94A3B8; margin-top:4px;">SIFT, ASIFT, AKAZE failed on Polar & SAR</div>
+        <div class="metric-value" style="color:#494D5F;">0 Matches</div>
+        <div style="font-size:0.75rem; color:rgba(73,77,95,0.78); margin-top:4px;">SIFT, ASIFT, AKAZE failed on Polar & SAR</div>
     </div>
     """, unsafe_allow_html=True)
 
@@ -132,9 +132,9 @@ with p_tab1:
     # Render styled dataframe
     def _highlight_superglue(row):
         if row["algorithm"] == "SuperGlue":
-            return ['background-color: rgba(6, 214, 160, 0.15); color: #06D6A0; font-weight: 700;'] * len(row)
+            return ['background-color: rgba(160, 210, 235, 0.35); color: #494D5F; font-weight: 700;'] * len(row)
         elif row["status"] == "Failed":
-            return ['background-color: rgba(239, 68, 68, 0.12); color: #FCA5A5;'] * len(row)
+            return ['background-color: rgba(132, 88, 179, 0.14); color: #6F46A0;'] * len(row)
         return [''] * len(row)
 
     st.dataframe(
@@ -231,16 +231,16 @@ with p_tab3:
     pipe_a_col, pipe_b_col, pipe_c_col = st.columns(3)
     with pipe_a_col:
         st.markdown("""
-        <div style="background:rgba(56,189,248,0.06); border:1px solid rgba(56,189,248,0.25); border-radius:12px; padding:16px; height:100%;">
+        <div style="background:rgba(160,210,235,0.22); border:1px solid rgba(208,189,244,0.50); border-radius:12px; padding:16px; height:100%;">
             <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
                 <span style="font-size:1.3rem;">🛰️</span>
-                <strong style="color:#38BDF8; font-size:1.0rem;">Pipeline A</strong>
+                <strong style="color:#8458B3; font-size:1.0rem;">Pipeline A</strong>
             </div>
-            <div style="font-size:0.78rem; font-weight:700; color:#E2E8F0; margin-bottom:6px;">OHRC ↔ NAC (Optical High-Res)</div>
-            <p style="font-size:0.75rem; color:#94A3B8; line-height:1.4;">
+            <div style="font-size:0.78rem; font-weight:700; color:#494D5F; margin-bottom:6px;">OHRC ↔ NAC (Optical High-Res)</div>
+            <p style="font-size:0.75rem; color:rgba(73,77,95,0.78); line-height:1.4;">
                 Designed for sub-meter panchromatic optical sensors (0.25m OHRC and 0.5m LROC NAC).
             </p>
-            <ol style="font-size:0.75rem; color:#CBD5E1; padding-left:18px; margin-top:8px; line-height:1.6;">
+            <ol style="font-size:0.75rem; color:#494D5F; padding-left:18px; margin-top:8px; line-height:1.6;">
                 <li><b>8-Bit Normalization:</b> Rescales 16-bit PDS4 DN values.</li>
                 <li><b>CLAHE:</b> Local contrast expansion in maria/highlands.</li>
                 <li><b>Image Inversion:</b> Converts crater floors into positive highlights.</li>
@@ -252,16 +252,16 @@ with p_tab3:
 
     with pipe_b_col:
         st.markdown("""
-        <div style="background:rgba(167,139,250,0.06); border:1px solid rgba(167,139,250,0.25); border-radius:12px; padding:16px; height:100%;">
+        <div style="background:rgba(208,189,244,0.25); border:1px solid rgba(208,189,244,0.50); border-radius:12px; padding:16px; height:100%;">
             <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
                 <span style="font-size:1.3rem;">🌈</span>
-                <strong style="color:#A78BFA; font-size:1.0rem;">Pipeline B</strong>
+                <strong style="color:#6F46A0; font-size:1.0rem;">Pipeline B</strong>
             </div>
-            <div style="font-size:0.78rem; font-weight:700; color:#E2E8F0; margin-bottom:6px;">IIRS ↔ WAC (Hyperspectral)</div>
-            <p style="font-size:0.75rem; color:#94A3B8; line-height:1.4;">
+            <div style="font-size:0.78rem; font-weight:700; color:#494D5F; margin-bottom:6px;">IIRS ↔ WAC (Hyperspectral)</div>
+            <p style="font-size:0.75rem; color:rgba(73,77,95,0.78); line-height:1.4;">
                 Cross-modal alignment between 250-band IIRS infrared spectra and wide-angle optical albedo.
             </p>
-            <ol style="font-size:0.75rem; color:#CBD5E1; padding-left:18px; margin-top:8px; line-height:1.6;">
+            <ol style="font-size:0.75rem; color:#494D5F; padding-left:18px; margin-top:8px; line-height:1.6;">
                 <li><b>Band Selection:</b> Isolates high-SNR absorption bands.</li>
                 <li><b>Histogram Matching:</b> Synchronizes empirical CDFs across sensors.</li>
                 <li><b>Shadow Normalization:</b> Multi-scale Wallis filter eliminates solar bias.</li>
@@ -272,16 +272,16 @@ with p_tab3:
 
     with pipe_c_col:
         st.markdown("""
-        <div style="background:rgba(6,214,160,0.06); border:1px solid rgba(6,214,160,0.25); border-radius:12px; padding:16px; height:100%;">
+        <div style="background:#FFFFFF; border:1px solid rgba(208,189,244,0.50); border-radius:12px; padding:16px; height:100%;">
             <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
                 <span style="font-size:1.3rem;">📡</span>
-                <strong style="color:#06D6A0; font-size:1.0rem;">Pipeline C</strong>
+                <strong style="color:#8458B3; font-size:1.0rem;">Pipeline C</strong>
             </div>
-            <div style="font-size:0.78rem; font-weight:700; color:#E2E8F0; margin-bottom:6px;">DFSAR ↔ SELENE (SAR-to-Optical)</div>
-            <p style="font-size:0.75rem; color:#94A3B8; line-height:1.4;">
+            <div style="font-size:0.78rem; font-weight:700; color:#494D5F; margin-bottom:6px;">DFSAR ↔ SELENE (SAR-to-Optical)</div>
+            <p style="font-size:0.75rem; color:rgba(73,77,95,0.78); line-height:1.4;">
                 Bridges active L-band/S-band radar backscatter and passive optical photogrammetry.
             </p>
-            <ol style="font-size:0.75rem; color:#CBD5E1; padding-left:18px; margin-top:8px; line-height:1.6;">
+            <ol style="font-size:0.75rem; color:#494D5F; padding-left:18px; margin-top:8px; line-height:1.6;">
                 <li><b>Enhanced Lee Filter:</b> Multiplicative speckle noise suppression (ENL=4).</li>
                 <li><b>Log-Ratio Normalization:</b> Compresses extreme dB radar spikes.</li>
                 <li><b>Phase Congruency:</b> Illumination- and amplitude-invariant edge geometry.</li>
@@ -294,12 +294,12 @@ with p_tab3:
 # ── Footer ───────────────────────────────────────────────────────────────────
 st.markdown("---")
 st.markdown("""
-<div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0; font-size: 0.82rem; color: #CBD5E1; flex-wrap: wrap; gap: 8px;">
+<div style="display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; border-radius: 10px; background: #494D5F; border: 1px solid rgba(208,189,244,0.50); font-size: 0.82rem; color: #E5EAF5; flex-wrap: wrap; gap: 8px;">
 <div>
-    <strong style="color:#38BDF8; font-size:0.9rem;">CLARITY*</strong> — Chandrayaan Lunar AI Registration &amp; Image Transformation system and 3D lunar mapping | ISRO SAC — SIH26166  |  LoFTR • RoMa v2 • LightGlue • MAGSAC++ • NASA ASP
+    <strong style="color:#D0BDF4; font-size:0.9rem;">CLARITY*</strong> — Chandrayaan Lunar AI Registration &amp; Image Transformation system and 3D lunar mapping | ISRO SAC — SIH26166  |  LoFTR • RoMa v2 • LightGlue • MAGSAC++ • NASA ASP
 </div>
 <div>
-    <b>Academic Project:</b> <span style="color: #F8FAFC; font-weight: 600;">Autonomous Planetary Mapping Suite</span>
+    <b>Academic Project:</b> <span style="color: #A0D2EB; font-weight: 600;">Autonomous Planetary Mapping Suite</span>
 </div>
 </div>
 """, unsafe_allow_html=True)

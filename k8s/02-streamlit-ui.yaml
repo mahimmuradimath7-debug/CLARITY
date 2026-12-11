@@ -1,0 +1,81 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: clarity-ui
+  namespace: clarity-lunar
+  labels:
+    app: clarity-ui
+    tier: frontend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: clarity-ui
+  template:
+    metadata:
+      labels:
+        app: clarity-ui
+        tier: frontend
+    spec:
+      containers:
+        - name: streamlit-dashboard
+          image: clarity-lunar:latest
+          imagePullPolicy: IfNotPresent
+          command:
+            [
+              "streamlit",
+              "run",
+              "ui_clean/app.py",
+              "--server.port",
+              "8501",
+              "--server.address",
+              "0.0.0.0",
+              "--server.headless",
+              "true",
+            ]
+          ports:
+            - containerPort: 8501
+              name: http-ui
+          envFrom:
+            - configMapRef:
+                name: clarity-config
+          livenessProbe:
+            httpGet:
+              path: /_stcore/health
+              port: 8501
+            initialDelaySeconds: 20
+            periodSeconds: 20
+          readinessProbe:
+            httpGet:
+              path: /_stcore/health
+              port: 8501
+            initialDelaySeconds: 8
+            periodSeconds: 10
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "512Mi"
+            limits:
+              cpu: "1000m"
+              memory: "2Gi"
+          volumeMounts:
+            - name: lunar-data
+              mountPath: /app/data
+      volumes:
+        - name: lunar-data
+          persistentVolumeClaim:
+            claimName: clarity-data-pvc
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: clarity-ui-svc
+  namespace: clarity-lunar
+spec:
+  type: LoadBalancer
+  selector:
+    app: clarity-ui
+  ports:
+    - name: http-ui
+      port: 8501
+      targetPort: 8501

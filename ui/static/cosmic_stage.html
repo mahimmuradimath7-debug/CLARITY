@@ -74,14 +74,27 @@
 </div>
 
 <style>
+  :root {
+    --bg: #E5EAF5;
+    --surface: #FFFFFF;
+    --primary: #8458B3;
+    --primary-hover: #6F46A0;
+    --secondary: #D0BDF4;
+    --info: #A0D2EB;
+    --text: #494D5F;
+    --text-on-primary: #FFFFFF;
+    --border: rgba(208, 189, 244, 0.50);
+    --hero-gradient: linear-gradient(180deg, #A0D2EB 0%, #D0BDF4 50%, #8458B3 100%);
+  }
+
   .lunar-mission-stage {
     position: relative;
     border-radius: 16px;
-    background: rgba(8, 12, 27, 0.70);
+    background: var(--hero-gradient);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
-    border: 1px solid rgba(255, 255, 255, 0.10);
-    box-shadow: 0 16px 48px -12px rgba(2, 6, 23, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    border: 1px solid var(--border);
+    box-shadow: 0 16px 48px -12px rgba(132, 88, 179, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.55);
     overflow: hidden;
     margin-bottom: 18px;
     padding: 24px 28px;
@@ -104,14 +117,14 @@
   .glow-cyan {
     width: 320px;
     height: 220px;
-    background: radial-gradient(circle, rgba(56, 189, 248, 0.18) 0%, transparent 70%);
+    background: radial-gradient(circle, rgba(160, 210, 235, 0.45) 0%, transparent 70%);
     top: -40px;
     left: 20%;
   }
   .glow-violet {
     width: 260px;
     height: 200px;
-    background: radial-gradient(circle, rgba(167, 139, 250, 0.14) 0%, transparent 70%);
+    background: radial-gradient(circle, rgba(208, 189, 244, 0.40) 0%, transparent 70%);
     bottom: -30px;
     right: 15%;
   }
@@ -121,10 +134,10 @@
     background-image: 
       radial-gradient(1px 1px at 25px 35px, rgba(255, 255, 255, 0.65), transparent),
       radial-gradient(1.5px 1.5px at 120px 80px, rgba(255, 255, 255, 0.8), transparent),
-      radial-gradient(1px 1px at 280px 45px, rgba(56, 189, 248, 0.7), transparent),
+      radial-gradient(1px 1px at 280px 45px, rgba(229, 234, 245, 0.75), transparent),
       radial-gradient(1px 1px at 420px 110px, rgba(255, 255, 255, 0.5), transparent),
       radial-gradient(1.5px 1.5px at 600px 60px, rgba(255, 255, 255, 0.75), transparent),
-      radial-gradient(1px 1px at 780px 140px, rgba(167, 139, 250, 0.6), transparent),
+      radial-gradient(1px 1px at 780px 140px, rgba(208, 189, 244, 0.7), transparent),
       radial-gradient(1.5px 1.5px at 950px 90px, rgba(255, 255, 255, 0.85), transparent);
     background-size: 1000px 200px;
     opacity: 0.6;
@@ -142,47 +155,47 @@
     align-items: center;
     margin-bottom: 20px;
     padding-bottom: 12px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    border-bottom: 1px solid var(--border);
   }
   .isro-badge {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid var(--border);
     border-radius: 20px;
     padding: 4px 14px;
     font-size: 0.72rem;
     font-weight: 600;
-    color: #CBD5E1;
+    color: var(--text);
     letter-spacing: 0.06em;
   }
   .status-pulse-dot {
     width: 6px;
     height: 6px;
     border-radius: 50%;
-    background: #34D399;
-    box-shadow: 0 0 8px #34D399;
+    background: var(--primary);
+    box-shadow: 0 0 8px var(--primary);
   }
   .stage-clock-badge {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    background: rgba(14, 23, 48, 0.60);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.88);
+    border: 1px solid var(--border);
     border-radius: 8px;
     padding: 4px 12px;
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.74rem;
   }
   .clock-label {
-    color: #94A3B8;
+    color: var(--text);
     font-weight: 600;
     font-size: 0.68rem;
     letter-spacing: 0.05em;
   }
   .clock-val {
-    color: #38BDF8;
+    color: var(--primary);
     font-weight: 700;
   }
 
@@ -206,39 +219,39 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    background: rgba(56, 189, 248, 0.10);
-    border: 1px solid rgba(56, 189, 248, 0.30);
+    background: var(--surface);
+    border: 1px solid var(--border);
     border-radius: 20px;
     padding: 3px 12px;
     font-size: 0.72rem;
     font-weight: 700;
-    color: #38BDF8;
+    color: var(--primary);
     letter-spacing: 0.06em;
     margin-bottom: 10px;
   }
   .stage-main-title {
     font-size: clamp(1.6rem, 2.8vw, 2.2rem) !important;
     font-weight: 800 !important;
-    color: #FFFFFF !important;
+    color: var(--text) !important;
     line-height: 1.15 !important;
     margin: 0 0 8px 0 !important;
     letter-spacing: -0.02em !important;
   }
   .accent-star {
-    color: #38BDF8;
+    color: var(--primary);
   }
   .stage-title-sub {
     display: block;
     font-size: 0.88rem;
     font-weight: 600;
-    color: #94A3B8;
+    color: var(--text);
     letter-spacing: 0.05em;
     margin-top: 4px;
     text-transform: uppercase;
   }
   .stage-description {
     font-size: 0.86rem !important;
-    color: #CBD5E1 !important;
+    color: var(--text) !important;
     line-height: 1.5 !important;
     max-width: 760px;
     margin: 0 0 20px 0 !important;
@@ -252,18 +265,19 @@
     max-width: 860px;
   }
   .stage-telemetry-item {
-    background: rgba(14, 23, 48, 0.50);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid var(--border);
     border-radius: 10px;
     padding: 10px 14px;
     display: flex;
     flex-direction: column;
     gap: 2px;
+    box-shadow: 0 4px 14px rgba(132, 88, 179, 0.14);
   }
   .t-item-label {
     font-size: 0.66rem;
     font-weight: 600;
-    color: #94A3B8;
+    color: rgba(73, 77, 95, 0.78);
     letter-spacing: 0.06em;
     text-transform: uppercase;
   }
@@ -271,10 +285,10 @@
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.86rem;
     font-weight: 700;
-    color: #E8ECF5;
+    color: var(--text);
   }
   .status-online {
-    color: #34D399;
+    color: var(--primary);
   }
 
   /* ── Minimalist Moon Crescent & Orbit ── */
@@ -296,11 +310,11 @@
     border-radius: 50%;
     top: 15px;
     left: 15px;
-    background: radial-gradient(circle at 75% 30%, #E2E8F0 0%, #94A3B8 35%, #334155 70%, #0F172A 100%);
+    background: radial-gradient(circle at 75% 30%, #FFFFFF 0%, #E5EAF5 35%, #D0BDF4 70%, #8458B3 100%);
     box-shadow: 
-      inset -12px -12px 24px rgba(5, 6, 15, 0.95),
-      inset 4px 4px 10px rgba(255, 255, 255, 0.45),
-      0 0 32px rgba(56, 189, 248, 0.15);
+      inset -12px -12px 24px rgba(73, 77, 95, 0.45),
+      inset 4px 4px 10px rgba(255, 255, 255, 0.75),
+      0 0 32px rgba(132, 88, 179, 0.30);
   }
   .orbital-trace-ring {
     position: absolute;
@@ -309,7 +323,7 @@
     top: 2px;
     left: 2px;
     border-radius: 50%;
-    border: 1px dashed rgba(56, 189, 248, 0.35);
+    border: 1px dashed rgba(255, 255, 255, 0.75);
     transform: rotate(-25deg);
   }
   .orbit-craft-blip {
@@ -318,8 +332,8 @@
     height: 7px;
     top: 8px;
     left: 64px;
-    background: #38BDF8;
+    background: var(--surface);
     border-radius: 50%;
-    box-shadow: 0 0 10px #38BDF8;
+    box-shadow: 0 0 10px var(--primary);
   }
 </style>

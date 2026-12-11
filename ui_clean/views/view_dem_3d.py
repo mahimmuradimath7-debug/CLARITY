@@ -15,15 +15,15 @@ def _layout(fig, h=520):
         paper_bgcolor="rgba(0,0,0,0)",
         scene=dict(
             aspectmode="data",
-            xaxis=dict(title="X (m)", gridcolor="rgba(255,255,255,0.1)", backgroundcolor="rgba(0,0,0,0)"),
-            yaxis=dict(title="Y (m)", gridcolor="rgba(255,255,255,0.1)", backgroundcolor="rgba(0,0,0,0)"),
-            zaxis=dict(title="Elevation (m)", gridcolor="rgba(255,255,255,0.1)", backgroundcolor="rgba(0,0,0,0)"),
+            xaxis=dict(title="X (m)", gridcolor="rgba(208,189,244,0.50)", backgroundcolor="rgba(0,0,0,0)"),
+            yaxis=dict(title="Y (m)", gridcolor="rgba(208,189,244,0.50)", backgroundcolor="rgba(0,0,0,0)"),
+            zaxis=dict(title="Elevation (m)", gridcolor="rgba(208,189,244,0.50)", backgroundcolor="rgba(0,0,0,0)"),
             camera=dict(
                 eye=dict(x=1.35, y=-1.35, z=0.9),
                 center=dict(x=0, y=0, z=-0.1),
             ),
         ),
-        font=dict(color="#F8FAFC"),
+        font=dict(color="#494D5F"),
     )
     return fig
 
@@ -79,20 +79,23 @@ def render() -> None:
     left, right = st.columns([2.3, 1])
     
     with left:
-        mode = st.radio(
+        mode = st.selectbox(
             "Visualization mode",
             [
                 "Hybrid Stereo-SfS fused surface",
-                "Textured surface (100% image match)",
+                "Textured surface",
                 "Elevation mesh",
                 "Point cloud",
                 "Shaded hillshade",
                 "Contour map",
+                "Solar PSR & water-ice",
+                "Radiative temp (K)",
+                "Elevation uncertainty (σ_Z)",
             ],
-            horizontal=True,
+            index=0,
             key="dem_viz_mode",
         ) or "Hybrid Stereo-SfS fused surface"
-        
+
         if mode == "Hybrid Stereo-SfS fused surface":
             fig = go.Figure(go.Surface(
                 x=ax,
@@ -100,13 +103,13 @@ def render() -> None:
                 z=z,
                 colorscale="Spectral_r",
                 colorbar=dict(title="Elev (m)"),
-                contours=dict(z=dict(show=True, usecolormap=True, highlightcolor="#38BDF8", project_z=True)),
+                contours=dict(z=dict(show=True, usecolormap=True, highlightcolor="#8458B3", project_z=True)),
                 lighting=dict(ambient=0.42, diffuse=0.88, roughness=0.45, specular=0.3),
             ))
             st.plotly_chart(_layout(fig), width="stretch")
             st.caption(":material/layers: **Hybrid Stereo-SfS Topography**: Metric stereo datum eliminates cupping baseline drift while photoclinometry recovers crisp crater rim walls and central peaks.")
 
-        elif mode == "Textured surface (100% image match)":
+        elif mode == "Textured surface":
             # Direct 1-to-1 texture draping of matched orbital image onto physical 3D elevation
             fig = go.Figure(go.Surface(
                 x=ax,
@@ -119,6 +122,95 @@ def render() -> None:
             ))
             st.plotly_chart(_layout(fig), width="stretch")
             st.caption(":material/photo_camera: **100% Image Correspondence**: Top-down view matches orbital photo identically; 3D perspective reveals physical crater depth and rim elevation.")
+
+        elif mode == "Solar PSR & water-ice":
+            lat_deg = st.slider(
+                "Lunar latitude (°)",
+                min_value=-89.5,
+                max_value=0.0,
+                value=-86.5,
+                step=0.5,
+                key="psr_lat_slider",
+                help="Simulates directional horizon casting over an entire lunar day & obliquity cycle (±1.54°).",
+            )
+            psr = services.run_solar_psr_simulation(z, gsd_m=DEM_SPACING, latitude_deg=lat_deg)
+            fig_psr = go.Figure(go.Heatmap(
+                x=ax,
+                y=ax,
+                z=psr["sunlight_fraction_pct"],
+                colorscale="Inferno",
+                colorbar=dict(title="Sunlight (%)"),
+            ))
+            fig_psr.update_layout(
+                height=460,
+                margin=dict(l=0, r=0, t=10, b=0),
+                xaxis_title="X (m)",
+                yaxis_title="Y (m)",
+                paper_bgcolor="rgba(0,0,0,0)",
+                plot_bgcolor="rgba(0,0,0,0)",
+                font=dict(color="#494D5F"),
+            )
+            st.plotly_chart(fig_psr, width="stretch")
+            c_p1, c_p2, c_p3, c_p4 = st.columns(4)
+            c_p1.metric("PSR Area (<=2% Sun)", f"{psr['psr_area_pct']:.1f}%", border=True)
+            c_p2.metric("Cold Trap (<110 K)", f"{psr['cold_trap_area_pct']:.1f}%", border=True)
+            c_p3.metric("Eternal Light (>=55%)", f"{psr['peak_light_pct']:.1f}%", border=True)
+            c_p4.metric("Mean Sunlight", f"{psr['mean_sunlight_pct']:.1f}%", border=True)
+            if psr["psr_zones"]:
+                import pandas as pd
+                st.dataframe(pd.DataFrame(psr["psr_zones"]), hide_index=True, width="stretch")
+
+        elif mode == "Radiative temp (K)":
+            lat_deg_t = st.slider(
+                "Lunar latitude for thermal simulation (°)",
+                min_value=-89.5,
+                max_value=0.0,
+                value=-86.5,
+                step=0.5,
+                key="psr_temp_lat_slider",
+            )
+            psr = services.run_solar_psr_simulation(z, gsd_m=DEM_SPACING, latitude_deg=lat_deg_t)
+            fig_tmp = go.Figure(go.Heatmap(
+                x=ax,
+                y=ax,
+                z=psr["temperature_max_k"],
+                colorscale="Thermal",
+                colorbar=dict(title="Max Temp (K)"),
+            ))
+            fig_tmp.update_layout(
+                height=460,
+                margin=dict(l=0, r=0, t=10, b=0),
+                xaxis_title="X (m)",
+                yaxis_title="Y (m)",
+                paper_bgcolor="rgba(0,0,0,0)",
+                plot_bgcolor="rgba(0,0,0,0)",
+                font=dict(color="#494D5F"),
+            )
+            st.plotly_chart(fig_tmp, width="stretch")
+            st.caption(":material/ac_unit: Regions below 110 K represent volatile cold traps capable of retaining lunar surface water ice.")
+
+        elif mode == "Elevation uncertainty (σ_Z)":
+            unc = services.run_dem_uncertainty_map(z, gsd_m=DEM_SPACING)
+            fig_unc = go.Figure(go.Heatmap(
+                x=ax,
+                y=ax,
+                z=unc,
+                colorscale="Viridis",
+                colorbar=dict(title="σ_Z (m)"),
+            ))
+            fig_unc.update_layout(
+                height=460,
+                margin=dict(l=0, r=0, t=10, b=0),
+                xaxis_title="X (m)",
+                yaxis_title="Y (m)",
+                paper_bgcolor="rgba(0,0,0,0)",
+                plot_bgcolor="rgba(0,0,0,0)",
+                font=dict(color="#494D5F"),
+            )
+            st.plotly_chart(fig_unc, width="stretch")
+            cu1, cu2 = st.columns(2)
+            cu1.metric("Mean vertical uncertainty (σ_Z)", f"±{float(np.mean(unc)):.2f} m", border=True)
+            cu2.metric("95th percentile uncertainty", f"±{float(np.percentile(unc, 95)):.2f} m", border=True)
             
         elif mode == "Elevation mesh":
             fig = go.Figure(go.Surface(
@@ -157,10 +249,10 @@ def render() -> None:
                 x=ax,
                 y=ax,
                 colorscale="Viridis",
-                contours=dict(showlabels=True, labelfont=dict(size=10, color="white")),
+                contours=dict(showlabels=True, labelfont=dict(size=10, color="#494D5F")),
                 colorbar=dict(title="Elev (m)"),
             ))
-            fig.update_layout(height=480, margin=dict(l=0, r=0, t=10, b=0), paper_bgcolor="rgba(0,0,0,0)", font=dict(color="#F8FAFC"))
+            fig.update_layout(height=480, margin=dict(l=0, r=0, t=10, b=0), paper_bgcolor="rgba(0,0,0,0)", font=dict(color="#494D5F"))
             st.plotly_chart(fig, width="stretch")
             
     with right:
@@ -182,8 +274,8 @@ def render() -> None:
             x=ax,
             y=z[row],
             mode="lines+markers",
-            line=dict(color="#38BDF8", width=2),
-            marker=dict(size=3, color="#38BDF8"),
+            line=dict(color="#8458B3", width=2),
+            marker=dict(size=3, color="#8458B3"),
             name="Crater Topography",
         ))
         prof.update_layout(
@@ -193,7 +285,7 @@ def render() -> None:
             yaxis_title="Elevation (metres)",
             paper_bgcolor="rgba(0,0,0,0)",
             plot_bgcolor="rgba(0,0,0,0)",
-            font=dict(color="#F8FAFC"),
+            font=dict(color="#494D5F"),
         )
         st.plotly_chart(prof, width="stretch")
 

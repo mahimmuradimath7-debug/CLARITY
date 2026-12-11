@@ -23,7 +23,7 @@ def render_mosaic_tab(available_images: List[Dict[str, Any]]) -> None:
             <span class="step-number">01</span>
             <div>
                 <div class="step-title">Continuous Lunar Strip Mosaic Synthesizer</div>
-                <div style="font-size: 0.82rem; color: #CBD5E1;">Stitch multiple overlapping lunar orbital strips into a continuous wide-area composite with feather blending.</div>
+                <div style="font-size: 0.82rem; color: rgba(73, 77, 95, 0.78);">Stitch multiple overlapping lunar orbital strips into a continuous wide-area composite with feather blending.</div>
             </div>
         </div>
         """, unsafe_allow_html=True)

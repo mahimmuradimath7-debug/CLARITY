@@ -157,12 +157,12 @@ def main() -> None:
     # 4. Aerospace Mission Footer
     st.markdown("---")
     st.markdown("""
-    <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px 6px; font-size: 0.82rem; color: #94A3B8; flex-wrap: wrap; gap: 8px;">
+    <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; border-radius: 10px; background: #494D5F; border: 1px solid rgba(208, 189, 244, 0.50); font-size: 0.82rem; color: #E5EAF5; flex-wrap: wrap; gap: 8px;">
         <div>
-            <strong style="color:#38BDF8; font-size:0.88rem;">CLARITY*</strong> — Chandrayaan Lunar AI Registration &amp; Image Transformation System | LoFTR • RoMa v2 • LightGlue • MAGSAC++ • NASA ASP
+            <strong style="color:#D0BDF4; font-size:0.88rem;">CLARITY*</strong> — Chandrayaan Lunar AI Registration &amp; Image Transformation System | LoFTR • RoMa v2 • LightGlue • MAGSAC++ • NASA ASP
         </div>
         <div>
-            <span style="color: #CBD5E1;">Autonomous Planetary Mapping Suite</span>
+            <span style="color: #A0D2EB;">Autonomous Planetary Mapping Suite</span>
         </div>
     </div>
     """, unsafe_allow_html=True)

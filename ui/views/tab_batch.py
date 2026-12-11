@@ -24,7 +24,7 @@ def render_batch_tab() -> None:
             <span class="step-number">01</span>
             <div>
                 <div class="step-title">Batch Directory Ingestion</div>
-                <div style="font-size: 0.82rem; color: #CBD5E1;">Automated discovery and sequential sub-pixel registration across directory paths.</div>
+                <div style="font-size: 0.82rem; color: rgba(73, 77, 95, 0.78);">Automated discovery and sequential sub-pixel registration across directory paths.</div>
             </div>
         </div>
         """, unsafe_allow_html=True)
@@ -55,7 +55,7 @@ def render_batch_tab() -> None:
                 <span class="step-number">02</span>
                 <div>
                     <div class="step-title">Batch Processing Execution</div>
-                    <div style="font-size: 0.82rem; color: #CBD5E1;">Process all discovered pairs with automated outlier rejection and reporting.</div>
+                    <div style="font-size: 0.82rem; color: rgba(73, 77, 95, 0.78);">Process all discovered pairs with automated outlier rejection and reporting.</div>
                 </div>
             </div>
             """, unsafe_allow_html=True)

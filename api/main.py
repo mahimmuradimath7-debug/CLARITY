@@ -38,6 +38,7 @@ from .routers.registration import router as registration_router
 from .routers.jobs import router as jobs_router
 from .routers.triplet import router as triplet_router
 from .routers.export import router as export_router
+from .routers.science import router as science_router
 
 logger = logging.getLogger(__name__)
 
@@ -64,6 +65,7 @@ app.include_router(registration_router)
 app.include_router(jobs_router)
 app.include_router(triplet_router)
 app.include_router(export_router)
+app.include_router(science_router)
 
 # Compatibility exports for test suites
 __all__ = [

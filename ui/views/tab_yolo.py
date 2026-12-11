@@ -28,15 +28,15 @@ from src.pipeline import robust_read
 def render_yolo_tab(available_images: list = None) -> None:
     """Render the YOLO11 AI Crater & Hazard detection interface."""
     st.markdown("""
-    <div style="background: rgba(16, 26, 54, 0.65); border: 1px solid rgba(255, 255, 255, 0.10); border-radius: 14px; padding: 18px 22px; margin-bottom: 20px;
-                backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); box-shadow: 0 8px 32px rgba(2, 6, 23, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.12);">
+    <div style="background: #FFFFFF; border: 1px solid rgba(208, 189, 244, 0.50); border-radius: 14px; padding: 18px 22px; margin-bottom: 20px;
+                backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); box-shadow: 0 8px 32px rgba(132, 88, 179, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.85);">
         <div style="display: flex; align-items: center; gap: 14px;">
-            <div style="font-size: 2.2rem; filter: drop-shadow(0 0 12px rgba(56, 189, 248, 0.4));">🌔</div>
+            <div style="font-size: 2.2rem; filter: drop-shadow(0 0 12px rgba(132, 88, 179, 0.35));">🌔</div>
             <div>
-                <h2 style="margin: 0; font-size: 1.3rem; font-weight: 700; color: #FFFFFF; letter-spacing: -0.015em;">
+                <h2 style="margin: 0; font-size: 1.3rem; font-weight: 700; color: #494D5F; letter-spacing: -0.015em;">
                     YOLO11 Lunar Landmark &amp; Hazard Intelligence Suite
                 </h2>
-                <p style="margin: 4px 0 0 0; font-size: 0.85rem; color: #CBD5E1;">
+                <p style="margin: 4px 0 0 0; font-size: 0.85rem; color: rgba(73, 77, 95, 0.78);">
                     Sub-20ms Crater Detection, Morphometric Characterization &amp; Physical Gate 3 Telemetry (Fine-Tuned on Chandrayaan-2 OHRC)
                 </p>
             </div>
@@ -48,30 +48,30 @@ def render_yolo_tab(available_images: list = None) -> None:
     b1, b2, b3, b4 = st.columns(4)
     with b1:
         st.markdown("""
-        <div style="background: rgba(14, 23, 48, 0.50); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 10px; padding: 12px 14px;">
-            <div style="font-size: 0.70rem; color: #94A3B8; text-transform: uppercase; font-weight: 600; letter-spacing: 0.05em;">Engine Architecture</div>
-            <div style="font-size: 1.05rem; font-weight: 700; color: #38BDF8; font-family: 'JetBrains Mono', monospace;">YOLO11 Nano (2.6M)</div>
+        <div style="background: #FFFFFF; border: 1px solid rgba(208, 189, 244, 0.50); border-radius: 10px; padding: 12px 14px; box-shadow: 0 2px 10px rgba(132, 88, 179, 0.10);">
+            <div style="font-size: 0.70rem; color: rgba(73, 77, 95, 0.78); text-transform: uppercase; font-weight: 600; letter-spacing: 0.05em;">Engine Architecture</div>
+            <div style="font-size: 1.05rem; font-weight: 700; color: #8458B3; font-family: 'JetBrains Mono', monospace;">YOLO11 Nano (2.6M)</div>
         </div>
         """, unsafe_allow_html=True)
     with b2:
         st.markdown("""
-        <div style="background: rgba(14, 23, 48, 0.50); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 10px; padding: 12px 14px;">
-            <div style="font-size: 0.70rem; color: #94A3B8; text-transform: uppercase; font-weight: 600; letter-spacing: 0.05em;">Inference Latency</div>
-            <div style="font-size: 1.05rem; font-weight: 700; color: #34D399; font-family: 'JetBrains Mono', monospace;">~16.6 ms (MPS)</div>
+        <div style="background: #FFFFFF; border: 1px solid rgba(208, 189, 244, 0.50); border-radius: 10px; padding: 12px 14px; box-shadow: 0 2px 10px rgba(132, 88, 179, 0.10);">
+            <div style="font-size: 0.70rem; color: rgba(73, 77, 95, 0.78); text-transform: uppercase; font-weight: 600; letter-spacing: 0.05em;">Inference Latency</div>
+            <div style="font-size: 1.05rem; font-weight: 700; color: #6F46A0; font-family: 'JetBrains Mono', monospace;">~16.6 ms (MPS)</div>
         </div>
         """, unsafe_allow_html=True)
     with b3:
         st.markdown("""
-        <div style="background: rgba(14, 23, 48, 0.50); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 10px; padding: 12px 14px;">
-            <div style="font-size: 0.70rem; color: #94A3B8; text-transform: uppercase; font-weight: 600; letter-spacing: 0.05em;">Validation mAP@50</div>
-            <div style="font-size: 1.05rem; font-weight: 700; color: #FBBF24; font-family: 'JetBrains Mono', monospace;">0.583 (58.3% mAP)</div>
+        <div style="background: #FFFFFF; border: 1px solid rgba(208, 189, 244, 0.50); border-radius: 10px; padding: 12px 14px; box-shadow: 0 2px 10px rgba(132, 88, 179, 0.10);">
+            <div style="font-size: 0.70rem; color: rgba(73, 77, 95, 0.78); text-transform: uppercase; font-weight: 600; letter-spacing: 0.05em;">Validation mAP@50</div>
+            <div style="font-size: 1.05rem; font-weight: 700; color: #8458B3; font-family: 'JetBrains Mono', monospace;">0.583 (58.3% mAP)</div>
         </div>
         """, unsafe_allow_html=True)
     with b4:
         st.markdown("""
-        <div style="background: rgba(14, 23, 48, 0.50); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 10px; padding: 12px 14px;">
-            <div style="font-size: 0.70rem; color: #94A3B8; text-transform: uppercase; font-weight: 600; letter-spacing: 0.05em;">Gate 3 Authority</div>
-            <div style="font-size: 1.05rem; font-weight: 700; color: #A78BFA; font-family: 'JetBrains Mono', monospace;">Physical Anchors</div>
+        <div style="background: #FFFFFF; border: 1px solid rgba(208, 189, 244, 0.50); border-radius: 10px; padding: 12px 14px; box-shadow: 0 2px 10px rgba(132, 88, 179, 0.10);">
+            <div style="font-size: 0.70rem; color: rgba(73, 77, 95, 0.78); text-transform: uppercase; font-weight: 600; letter-spacing: 0.05em;">Gate 3 Authority</div>
+            <div style="font-size: 1.05rem; font-weight: 700; color: #6F46A0; font-family: 'JetBrains Mono', monospace;">Physical Anchors</div>
         </div>
         """, unsafe_allow_html=True)
 
@@ -187,7 +187,7 @@ def render_yolo_tab(available_images: list = None) -> None:
                                 fig_hist.add_trace(go.Histogram(
                                     x=diameters,
                                     nbinsx=20,
-                                    marker_color="#38BDF8",
+                                    marker_color="#8458B3",
                                     opacity=0.85
                                 ))
                                 fig_hist.update_layout(
@@ -196,9 +196,9 @@ def render_yolo_tab(available_images: list = None) -> None:
                                     yaxis_title="Count",
                                     margin=dict(l=10, r=10, t=30, b=10),
                                     height=220,
-                                    paper_bgcolor="rgba(11, 15, 25, 0)",
-                                    plot_bgcolor="rgba(11, 15, 25, 0)",
-                                    font=dict(color="#CBD5E1")
+                                    paper_bgcolor="rgba(0, 0, 0, 0)",
+                                    plot_bgcolor="rgba(0, 0, 0, 0)",
+                                    font=dict(color="#494D5F")
                                 )
                                 st.plotly_chart(fig_hist, width="stretch")
 
@@ -250,12 +250,12 @@ def render_yolo_tab(available_images: list = None) -> None:
     # ── Tab Footer ─────────────────────────────────────────────────────────────
     st.markdown("---")
     st.markdown("""
-    <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0; font-size: 0.82rem; color: #CBD5E1; flex-wrap: wrap; gap: 8px;">
+    <div style="display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; border-radius: 10px; background: #494D5F; border: 1px solid rgba(208, 189, 244, 0.50); font-size: 0.82rem; color: #E5EAF5; flex-wrap: wrap; gap: 8px;">
         <div>
-            <strong style="color:#38BDF8; font-size:0.9rem;">CLARITY*</strong> — Chandrayaan Lunar AI Registration &amp; Image Transformation system and 3D lunar mapping | ISRO SAC — SIH26166  |  LoFTR • RoMa v2 • LightGlue • MAGSAC++ • NASA ASP
+            <strong style="color:#D0BDF4; font-size:0.9rem;">CLARITY*</strong> — Chandrayaan Lunar AI Registration &amp; Image Transformation system and 3D lunar mapping | ISRO SAC — SIH26166  |  LoFTR • RoMa v2 • LightGlue • MAGSAC++ • NASA ASP
         </div>
         <div>
-            <b>Academic Project:</b> <span style="color: #F8FAFC; font-weight: 600;">Autonomous Planetary Mapping Suite</span>
+            <b>Academic Project:</b> <span style="color: #A0D2EB; font-weight: 600;">Autonomous Planetary Mapping Suite</span>
         </div>
     </div>
     """, unsafe_allow_html=True)

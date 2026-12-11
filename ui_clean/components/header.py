@@ -9,7 +9,7 @@ def sidebar() -> str:
         st.markdown("### CLARITY\\*")
         st.caption("Chandrayaan Lunar AI Registration & 3D Mapping Suite")
         
-        page = st.radio("Navigation", NAV, label_visibility="collapsed")
+        page = st.radio("Navigation", NAV, label_visibility="collapsed", key="nav_page")
         
         with st.container(border=True):
             st.caption("SYSTEM STATUS")

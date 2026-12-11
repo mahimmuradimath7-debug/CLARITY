@@ -120,7 +120,7 @@ def render_registration_results(results: dict, img_src: np.ndarray, img_ref: np.
             <span class="step-number">03</span>
             <div>
                 <div class="step-title">Scientific Telemetry &amp; Quality Assessment</div>
-                <div style="font-size: 0.82rem; color: #CBD5E1;">Empirical validation metrics across heterogeneous crater distributions.</div>
+                <div style="font-size: 0.82rem; color: rgba(73, 77, 95, 0.78);">Empirical validation metrics across heterogeneous crater distributions.</div>
             </div>
         </div>
         """, unsafe_allow_html=True)
@@ -176,42 +176,42 @@ def render_registration_results(results: dict, img_src: np.ndarray, img_ref: np.
             profile_tag = omniroute_stats.get("profile_tag", "normal") or "normal"
 
             st.markdown(f"""
-            <div class="lunar-fusion-card" style="border-color: rgba(56, 189, 248, 0.4); background: linear-gradient(135deg, rgba(8, 20, 44, 0.9) 0%, rgba(14, 34, 68, 0.95) 100%);">
+            <div class="lunar-fusion-card" style="border-color: rgba(208, 189, 244, 0.50); background: linear-gradient(180deg, rgba(160, 210, 235, 0.18) 0%, rgba(208, 189, 244, 0.25) 100%);">
                 <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:8px;">
                     <div style="display:flex; align-items:center; gap:10px;">
                         <span style="font-size:1.4rem;">⚡</span>
                         <div>
-                            <div style="font-family:'Inter',sans-serif; font-weight:700; color:#38BDF8; font-size:1.02rem;">
+                            <div style="font-family:'Inter',sans-serif; font-weight:700; color:#8458B3; font-size:1.02rem;">
                                 OmniRoute Multi-AI Gateway Telemetry
                             </div>
-                            <div style="font-size:0.78rem; color:#CBD5E1;">
+                            <div style="font-size:0.78rem; color:rgba(73,77,95,0.78);">
                                 Concurrent ThreadPool Dispatch · Zero-Downtime Cascade · Seamless Fault Isolation
                             </div>
                         </div>
                     </div>
-                    <span style="background:rgba(56,189,248,0.15); border:1px solid rgba(56,189,248,0.4); color:#7DD3FC; font-weight:600; font-size:0.8rem; padding:4px 14px; border-radius:20px;">
+                    <span style="background:#D0BDF4; border:1px solid rgba(208,189,244,0.50); color:#494D5F; font-weight:600; font-size:0.8rem; padding:4px 14px; border-radius:20px;">
                         {strat_label}
                     </span>
                 </div>
-                <div style="font-size:0.85rem; color:#E2E8F0; margin-bottom:12px; line-height:1.4;">
+                <div style="font-size:0.85rem; color:#494D5F; margin-bottom:12px; line-height:1.4;">
                     <strong>Routing Outcome:</strong> {reason}
                 </div>
                 <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap:10px; margin-bottom:12px;">
-                    <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.05); border-radius:8px; padding:8px 12px;">
-                        <div style="font-size:0.7rem; color:#CBD5E1; text-transform:uppercase; font-weight:600;">Gateway Latency</div>
-                        <div style="font-size:0.95rem; font-weight:700; color:#38BDF8; font-family:'JetBrains Mono',monospace;">{total_lat:.1f} ms</div>
+                    <div style="background:#FFFFFF; border:1px solid rgba(208,189,244,0.50); border-radius:8px; padding:8px 12px;">
+                        <div style="font-size:0.7rem; color:rgba(73,77,95,0.78); text-transform:uppercase; font-weight:600;">Gateway Latency</div>
+                        <div style="font-size:0.95rem; font-weight:700; color:#8458B3; font-family:'JetBrains Mono',monospace;">{total_lat:.1f} ms</div>
                     </div>
-                    <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.05); border-radius:8px; padding:8px 12px;">
-                        <div style="font-size:0.7rem; color:#CBD5E1; text-transform:uppercase; font-weight:600;">Active Engines</div>
-                        <div style="font-size:0.95rem; font-weight:700; color:#34D399; font-family:'JetBrains Mono',monospace;">{len(models_succeeded)} Online</div>
+                    <div style="background:#FFFFFF; border:1px solid rgba(208,189,244,0.50); border-radius:8px; padding:8px 12px;">
+                        <div style="font-size:0.7rem; color:rgba(73,77,95,0.78); text-transform:uppercase; font-weight:600;">Active Engines</div>
+                        <div style="font-size:0.95rem; font-weight:700; color:#6F46A0; font-family:'JetBrains Mono',monospace;">{len(models_succeeded)} Online</div>
                     </div>
-                    <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.05); border-radius:8px; padding:8px 12px;">
-                        <div style="font-size:0.7rem; color:#CBD5E1; text-transform:uppercase; font-weight:600;">Fault Isolation</div>
-                        <div style="font-size:0.95rem; font-weight:700; color:#A78BFA; font-family:'JetBrains Mono',monospace;">Zero Downtime</div>
+                    <div style="background:#FFFFFF; border:1px solid rgba(208,189,244,0.50); border-radius:8px; padding:8px 12px;">
+                        <div style="font-size:0.7rem; color:rgba(73,77,95,0.78); text-transform:uppercase; font-weight:600;">Fault Isolation</div>
+                        <div style="font-size:0.95rem; font-weight:700; color:#8458B3; font-family:'JetBrains Mono',monospace;">Zero Downtime</div>
                     </div>
-                    <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.05); border-radius:8px; padding:8px 12px;">
-                        <div style="font-size:0.7rem; color:#CBD5E1; text-transform:uppercase; font-weight:600;">Terrain Tag</div>
-                        <div style="font-size:0.95rem; font-weight:700; color:#FBBF24; font-family:'JetBrains Mono',monospace;">{profile_tag.upper()}</div>
+                    <div style="background:#FFFFFF; border:1px solid rgba(208,189,244,0.50); border-radius:8px; padding:8px 12px;">
+                        <div style="font-size:0.7rem; color:rgba(73,77,95,0.78); text-transform:uppercase; font-weight:600;">Terrain Tag</div>
+                        <div style="font-size:0.95rem; font-weight:700; color:#494D5F; font-family:'JetBrains Mono',monospace;">{profile_tag.upper()}</div>
                     </div>
                 </div>
             </div>
@@ -255,38 +255,38 @@ def render_registration_results(results: dict, img_src: np.ndarray, img_ref: np.
                     <div style="display:flex; align-items:center; gap:8px;">
                         <span style="font-size:1.3rem;">🌙</span>
                         <div>
-                            <div style="font-family:'Inter',sans-serif; font-weight:700; color:#38BDF8; font-size:0.98rem; display:flex; align-items:center; gap:8px;">
+                            <div style="font-family:'Inter',sans-serif; font-weight:700; color:#8458B3; font-size:0.98rem; display:flex; align-items:center; gap:8px;">
                                 LunarFusion Adaptive AI Intelligence
-                                <span style="background:rgba(56,189,248,0.15); border:1px solid rgba(56,189,248,0.4); color:#38BDF8; font-size:0.68rem; font-weight:700; padding:2px 8px; border-radius:12px;">⚡ Simultaneous ThreadPool</span>
+                                <span style="background:rgba(208,189,244,0.35); border:1px solid rgba(208,189,244,0.50); color:#494D5F; font-size:0.68rem; font-weight:700; padding:2px 8px; border-radius:12px;">⚡ Simultaneous ThreadPool</span>
                             </div>
-                            <div style="font-size:0.78rem; color:#CBD5E1;">
+                            <div style="font-size:0.78rem; color:rgba(73,77,95,0.78);">
                                 Concurrent CPU/GPU multi-architecture routing · RootSIFT baseline · 10K MAGSAC++
                             </div>
                         </div>
                     </div>
-                    <span style="background:rgba(56,189,248,0.12); border:1px solid rgba(56,189,248,0.35); color:#38BDF8; font-weight:600; font-size:0.78rem; padding:4px 12px; border-radius:20px; font-family:'JetBrains Mono',monospace;">
+                    <span style="background:#D0BDF4; border:1px solid rgba(208,189,244,0.50); color:#494D5F; font-weight:600; font-size:0.78rem; padding:4px 12px; border-radius:20px; font-family:'JetBrains Mono',monospace;">
                         {tag_emoji}
                     </span>
                 </div>
-                <div style="font-size:0.84rem; color:#E2E8F0; margin-bottom:12px; line-height:1.4;">
+                <div style="font-size:0.84rem; color:#494D5F; margin-bottom:12px; line-height:1.4;">
                     <strong>AI Decision:</strong> {fusion_stats.get('reason', '')}
                 </div>
                 <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap:10px;">
-                    <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.05); border-radius:8px; padding:8px 12px;">
-                        <div style="font-size:0.7rem; color:#CBD5E1; text-transform:uppercase; font-weight:600;">Texture Index</div>
-                        <div style="font-size:0.95rem; font-weight:700; color:#38BDF8; font-family:'JetBrains Mono',monospace;">{fusion_stats.get('texture_avg', 0):.3f}</div>
+                    <div style="background:#E5EAF5; border:1px solid rgba(208,189,244,0.50); border-radius:8px; padding:8px 12px;">
+                        <div style="font-size:0.7rem; color:rgba(73,77,95,0.78); text-transform:uppercase; font-weight:600;">Texture Index</div>
+                        <div style="font-size:0.95rem; font-weight:700; color:#8458B3; font-family:'JetBrains Mono',monospace;">{fusion_stats.get('texture_avg', 0):.3f}</div>
                     </div>
-                    <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.05); border-radius:8px; padding:8px 12px;">
-                        <div style="font-size:0.7rem; color:#CBD5E1; text-transform:uppercase; font-weight:600;">Shadow Fraction</div>
-                        <div style="font-size:0.95rem; font-weight:700; color:#FBBF24; font-family:'JetBrains Mono',monospace;">{fusion_stats.get('shadow_fraction', 0):.1%}</div>
+                    <div style="background:#E5EAF5; border:1px solid rgba(208,189,244,0.50); border-radius:8px; padding:8px 12px;">
+                        <div style="font-size:0.7rem; color:rgba(73,77,95,0.78); text-transform:uppercase; font-weight:600;">Shadow Fraction</div>
+                        <div style="font-size:0.95rem; font-weight:700; color:#6F46A0; font-family:'JetBrains Mono',monospace;">{fusion_stats.get('shadow_fraction', 0):.1%}</div>
                     </div>
-                    <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.05); border-radius:8px; padding:8px 12px;">
-                        <div style="font-size:0.7rem; color:#CBD5E1; text-transform:uppercase; font-weight:600;">Appearance Gap</div>
-                        <div style="font-size:0.95rem; font-weight:700; color:#A78BFA; font-family:'JetBrains Mono',monospace;">{fusion_stats.get('hist_distance', 0):.3f}</div>
+                    <div style="background:#E5EAF5; border:1px solid rgba(208,189,244,0.50); border-radius:8px; padding:8px 12px;">
+                        <div style="font-size:0.7rem; color:rgba(73,77,95,0.78); text-transform:uppercase; font-weight:600;">Appearance Gap</div>
+                        <div style="font-size:0.95rem; font-weight:700; color:#8458B3; font-family:'JetBrains Mono',monospace;">{fusion_stats.get('hist_distance', 0):.3f}</div>
                     </div>
-                    <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.05); border-radius:8px; padding:8px 12px;">
-                        <div style="font-size:0.7rem; color:#CBD5E1; text-transform:uppercase; font-weight:600;">Unified Inliers</div>
-                        <div style="font-size:0.95rem; font-weight:700; color:#34D399; font-family:'JetBrains Mono',monospace;">{fusion_stats.get('total_fused', 0):,}</div>
+                    <div style="background:#E5EAF5; border:1px solid rgba(208,189,244,0.50); border-radius:8px; padding:8px 12px;">
+                        <div style="font-size:0.7rem; color:rgba(73,77,95,0.78); text-transform:uppercase; font-weight:600;">Unified Inliers</div>
+                        <div style="font-size:0.95rem; font-weight:700; color:#6F46A0; font-family:'JetBrains Mono',monospace;">{fusion_stats.get('total_fused', 0):,}</div>
                     </div>
                 </div>
             </div>
@@ -353,9 +353,9 @@ def render_registration_results(results: dict, img_src: np.ndarray, img_ref: np.
                 with card_col1:
                     fusion_note = " · Includes LunarFusion Adaptive AI Multi-Engine Telemetry & Weights" if results.get('fusion_stats') else ""
                     st.markdown(f"""
-                    <div style="font-size:0.86rem; color:#E2E8F0; line-height:1.4;">
+                    <div style="font-size:0.86rem; color:#494D5F; line-height:1.4;">
                         <strong>📑 Certified Scientific Telemetry &amp; Quality Assessment Report (PDF)</strong><br>
-                        <span style="font-size:0.78rem; color:#CBD5E1;">Grade {grade} Quality Gate · Sub-Pixel Error Percentiles (P90–P99) · 8×8 Crater Grid Coverage{fusion_note}</span>
+                        <span style="font-size:0.78rem; color:rgba(73,77,95,0.78);">Grade {grade} Quality Gate · Sub-Pixel Error Percentiles (P90–P99) · 8×8 Crater Grid Coverage{fusion_note}</span>
                     </div>
                     """, unsafe_allow_html=True)
                 with card_col2:
@@ -376,7 +376,7 @@ def render_registration_results(results: dict, img_src: np.ndarray, img_ref: np.
             <span class="step-number">04</span>
             <div>
                 <div class="step-title">Photogrammetric Alignment Inspection Suite</div>
-                <div style="font-size: 0.82rem; color: #CBD5E1;">Visual confirmation of crater rim continuity, sub-pixel disparity, and non-linear warp.</div>
+                <div style="font-size: 0.82rem; color: rgba(73, 77, 95, 0.78);">Visual confirmation of crater rim continuity, sub-pixel disparity, and non-linear warp.</div>
             </div>
         </div>
         """, unsafe_allow_html=True)
@@ -435,24 +435,24 @@ def render_registration_results(results: dict, img_src: np.ndarray, img_ref: np.
                 is_subpx_locked = seam_metrics["is_subpixel_locked"]
 
                 st.markdown(f"""
-                <div style="background: rgba(15, 23, 42, 0.65); border: 1px solid rgba(56, 189, 248, 0.25); border-radius: 8px; padding: 10px 14px; margin: 8px 0 12px 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+                <div style="background: #FFFFFF; border: 1px solid rgba(208, 189, 244, 0.50); border-radius: 8px; padding: 10px 14px; margin: 8px 0 12px 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; box-shadow: 0 2px 10px rgba(132, 88, 179, 0.10);">
                     <div style="display: flex; gap: 18px; align-items: center;">
                         <div>
-                            <span style="font-size:0.68rem; color:#94A3B8; text-transform:uppercase; font-weight:700;">Seam Boundary Coherence</span>
-                            <div style="font-size:0.92rem; font-weight:800; color:{'#34D399' if coherence_val >= 90 else '#FBBF24'}; font-family:'JetBrains Mono',monospace;">{coherence_val:.1f}%</div>
+                            <span style="font-size:0.68rem; color:rgba(73,77,95,0.78); text-transform:uppercase; font-weight:700;">Seam Boundary Coherence</span>
+                            <div style="font-size:0.92rem; font-weight:800; color:{'#8458B3' if coherence_val >= 90 else '#6F46A0'}; font-family:'JetBrains Mono',monospace;">{coherence_val:.1f}%</div>
                         </div>
-                        <div style="height:24px; width:1px; background:rgba(255,255,255,0.1);"></div>
+                        <div style="height:24px; width:1px; background:rgba(208,189,244,0.50);"></div>
                         <div>
-                            <span style="font-size:0.68rem; color:#94A3B8; text-transform:uppercase; font-weight:700;">Mean Seam Disparity</span>
-                            <div style="font-size:0.92rem; font-weight:800; color:#38BDF8; font-family:'JetBrains Mono',monospace;">{mean_seam_disp:.2f} px</div>
+                            <span style="font-size:0.68rem; color:rgba(73,77,95,0.78); text-transform:uppercase; font-weight:700;">Mean Seam Disparity</span>
+                            <div style="font-size:0.92rem; font-weight:800; color:#8458B3; font-family:'JetBrains Mono',monospace;">{mean_seam_disp:.2f} px</div>
                         </div>
-                        <div style="height:24px; width:1px; background:rgba(255,255,255,0.1);"></div>
+                        <div style="height:24px; width:1px; background:rgba(208,189,244,0.50);"></div>
                         <div>
-                            <span style="font-size:0.68rem; color:#94A3B8; text-transform:uppercase; font-weight:700;">Photogrammetric Phase Lock</span>
-                            <div style="font-size:0.82rem; font-weight:700; color:{'#34D399' if is_subpx_locked else '#F87171'};">{'🔒 SUB-PIXEL LOCKED' if is_subpx_locked else '⚠️ DIVERGENCE DETECTED'}</div>
+                            <span style="font-size:0.68rem; color:rgba(73,77,95,0.78); text-transform:uppercase; font-weight:700;">Photogrammetric Phase Lock</span>
+                            <div style="font-size:0.82rem; font-weight:700; color:{'#8458B3' if is_subpx_locked else '#6F46A0'};">{'🔒 SUB-PIXEL LOCKED' if is_subpx_locked else '⚠️ DIVERGENCE DETECTED'}</div>
                         </div>
                     </div>
-                    <span style="font-size:0.75rem; color:#CBD5E1;">Grid: <strong>{chk_density}×{chk_density}</strong> ({max(h_c//chk_density, 1)}×{max(w_c//chk_density, 1)} px/tile)</span>
+                    <span style="font-size:0.75rem; color:#494D5F;">Grid: <strong>{chk_density}×{chk_density}</strong> ({max(h_c//chk_density, 1)}×{max(w_c//chk_density, 1)} px/tile)</span>
                 </div>
                 """, unsafe_allow_html=True)
 
@@ -602,8 +602,8 @@ def render_registration_results(results: dict, img_src: np.ndarray, img_ref: np.
                     )
                 with c_opt2:
                     st.markdown(f"""
-                    <div style="text-align:right; font-size:0.78rem; color:#CBD5E1; font-family:'JetBrains Mono',monospace;">
-                        Verified Inliers: <strong style="color:#06D6A0;">{inlier_count:,}</strong>
+                    <div style="text-align:right; font-size:0.78rem; color:#494D5F; font-family:'JetBrains Mono',monospace;">
+                        Verified Inliers: <strong style="color:#8458B3;">{inlier_count:,}</strong>
                     </div>
                     """, unsafe_allow_html=True)
 
@@ -665,7 +665,7 @@ def render_registration_results(results: dict, img_src: np.ndarray, img_ref: np.
         with vis_tab5:
             if img_warped is not None and img_ref is not None:
                 st.markdown("""
-                <div style="font-size:0.86rem; color:#CBD5E1; margin-bottom:12px;">
+                <div style="font-size:0.86rem; color:#494D5F; margin-bottom:12px;">
                     Calibrated 3D photogrammetric elevation surface synthesized from co-registered stereo pair. 
                     Supports <strong>100% Full-Size Native Mesh Render</strong>, metric triangulation ($Z = \\frac{f \\cdot B}{d \\cdot \\text{pitch}}$), and draped high-resolution lunar photographic texture.
                 </div>
@@ -732,39 +732,39 @@ def render_registration_results(results: dict, img_src: np.ndarray, img_ref: np.
                 crop_km_h = dem_qc.get('crop_km_h', 0.0)
                 extent_km_txt = f"{crop_km_w:.2f} × {crop_km_h:.2f} km"
                 st.markdown(f"""
-                <div style="background: rgba(15, 23, 42, 0.7); border: 1px solid rgba(59, 130, 246, 0.25); border-radius: 8px; padding: 10px 14px; margin: 10px 0 14px 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+                <div style="background: #FFFFFF; border: 1px solid rgba(208, 189, 244, 0.50); border-radius: 8px; padding: 10px 14px; margin: 10px 0 14px 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; box-shadow: 0 2px 10px rgba(132, 88, 179, 0.10);">
                     <div style="display: flex; gap: 20px; align-items: center;">
                         <div>
-                            <span style="font-size:0.68rem; color:#94A3B8; text-transform:uppercase; font-weight:700;">Resolution Grid</span>
-                            <div style="font-size:0.88rem; font-weight:800; color:#38BDF8; font-family:'JetBrains Mono',monospace;">{grid_txt}</div>
+                            <span style="font-size:0.68rem; color:rgba(73,77,95,0.78); text-transform:uppercase; font-weight:700;">Resolution Grid</span>
+                            <div style="font-size:0.88rem; font-weight:800; color:#8458B3; font-family:'JetBrains Mono',monospace;">{grid_txt}</div>
                         </div>
-                        <div style="height:24px; width:1px; background:rgba(255,255,255,0.1);"></div>
+                        <div style="height:24px; width:1px; background:rgba(208,189,244,0.50);"></div>
                         <div>
-                            <span style="font-size:0.68rem; color:#94A3B8; text-transform:uppercase; font-weight:700;">Matched Area Coverage</span>
-                            <div style="font-size:0.88rem; font-weight:800; color:{'#34D399' if extent_pct >= 80 else '#FBBF24'}; font-family:'JetBrains Mono',monospace;">{extent_pct}% · {extent_km_txt}</div>
+                            <span style="font-size:0.68rem; color:rgba(73,77,95,0.78); text-transform:uppercase; font-weight:700;">Matched Area Coverage</span>
+                            <div style="font-size:0.88rem; font-weight:800; color:{'#8458B3' if extent_pct >= 80 else '#6F46A0'}; font-family:'JetBrains Mono',monospace;">{extent_pct}% · {extent_km_txt}</div>
                         </div>
-                        <div style="height:24px; width:1px; background:rgba(255,255,255,0.1);"></div>
+                        <div style="height:24px; width:1px; background:rgba(208,189,244,0.50);"></div>
                         <div>
-                            <span style="font-size:0.68rem; color:#94A3B8; text-transform:uppercase; font-weight:700;">Tie-Point Anchors</span>
-                            <div style="font-size:0.88rem; font-weight:800; color:#818CF8; font-family:'JetBrains Mono',monospace;">{n_anchors} inliers</div>
+                            <span style="font-size:0.68rem; color:rgba(73,77,95,0.78); text-transform:uppercase; font-weight:700;">Tie-Point Anchors</span>
+                            <div style="font-size:0.88rem; font-weight:800; color:#6F46A0; font-family:'JetBrains Mono',monospace;">{n_anchors} inliers</div>
                         </div>
-                        <div style="height:24px; width:1px; background:rgba(255,255,255,0.1);"></div>
+                        <div style="height:24px; width:1px; background:rgba(208,189,244,0.50);"></div>
                         <div>
-                            <span style="font-size:0.68rem; color:#94A3B8; text-transform:uppercase; font-weight:700;">Relief Span (ΔZ)</span>
-                            <div style="font-size:0.88rem; font-weight:800; color:#34D399; font-family:'JetBrains Mono',monospace;">{dem_qc['relief_span_m']:.1f} m</div>
+                            <span style="font-size:0.68rem; color:rgba(73,77,95,0.78); text-transform:uppercase; font-weight:700;">Relief Span (ΔZ)</span>
+                            <div style="font-size:0.88rem; font-weight:800; color:#8458B3; font-family:'JetBrains Mono',monospace;">{dem_qc['relief_span_m']:.1f} m</div>
                         </div>
-                        <div style="height:24px; width:1px; background:rgba(255,255,255,0.1);"></div>
+                        <div style="height:24px; width:1px; background:rgba(208,189,244,0.50);"></div>
                         <div>
-                            <span style="font-size:0.68rem; color:#94A3B8; text-transform:uppercase; font-weight:700;">Elevation Bounds</span>
-                            <div style="font-size:0.82rem; font-weight:700; color:#F8FAFC;">{dem_qc['min_el_m']:.0f} m to {dem_qc['max_el_m']:.0f} m</div>
+                            <span style="font-size:0.68rem; color:rgba(73,77,95,0.78); text-transform:uppercase; font-weight:700;">Elevation Bounds</span>
+                            <div style="font-size:0.82rem; font-weight:700; color:#494D5F;">{dem_qc['min_el_m']:.0f} m to {dem_qc['max_el_m']:.0f} m</div>
                         </div>
-                        <div style="height:24px; width:1px; background:rgba(255,255,255,0.1);"></div>
+                        <div style="height:24px; width:1px; background:rgba(208,189,244,0.50);"></div>
                         <div>
-                            <span style="font-size:0.68rem; color:#94A3B8; text-transform:uppercase; font-weight:700;">Metric GSD</span>
-                            <div style="font-size:0.88rem; font-weight:800; color:#A78BFA; font-family:'JetBrains Mono',monospace;">{dem_qc['gsd_m']:.1f} m/px</div>
+                            <span style="font-size:0.68rem; color:rgba(73,77,95,0.78); text-transform:uppercase; font-weight:700;">Metric GSD</span>
+                            <div style="font-size:0.88rem; font-weight:800; color:#6F46A0; font-family:'JetBrains Mono',monospace;">{dem_qc['gsd_m']:.1f} m/px</div>
                         </div>
                     </div>
-                    <span style="background: rgba(6, 214, 160, 0.18); border: 1px solid #06D6A0; color: #06D6A0; font-size: 0.72rem; font-weight: 700; padding: 4px 10px; border-radius: 14px;">
+                    <span style="background: #D0BDF4; border: 1px solid rgba(208,189,244,0.50); color: #494D5F; font-size: 0.72rem; font-weight: 700; padding: 4px 10px; border-radius: 14px;">
                         {'🗺️ FULL MATCHED MAP' if extent_pct >= 80 else ('🟢 100% FULL-SIZE RENDER' if dem_qc['is_full_size'] else '⚡ FAST PREVIEW')}
                     </span>
                 </div>
@@ -837,7 +837,7 @@ def render_registration_results(results: dict, img_src: np.ndarray, img_ref: np.
             <span class="step-number">05</span>
             <div>
                 <div class="step-title">Production Product Export Hub</div>
-                <div style="font-size: 0.82rem; color: #CBD5E1;">Export NASA ASP tie-points, GIS GeoTIFF rasters, and certified scientific evaluation reports.</div>
+                <div style="font-size: 0.82rem; color: rgba(73, 77, 95, 0.78);">Export NASA ASP tie-points, GIS GeoTIFF rasters, and certified scientific evaluation reports.</div>
             </div>
         </div>
         """, unsafe_allow_html=True)
@@ -845,11 +845,11 @@ def render_registration_results(results: dict, img_src: np.ndarray, img_ref: np.
         if results.get("backend_job_id"):
             b_jid = results["backend_job_id"]
             st.markdown(f"""
-            <div style="background: rgba(56, 189, 248, 0.08); border: 1px solid rgba(56, 189, 248, 0.3); border-radius: 8px; padding: 10px 14px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center;">
-                <span style="font-size: 0.85rem; color: #E2E8F0;">
-                    📡 <strong>FastAPI Backend Certified Job:</strong> <code style="color:#7DD3FC;">{b_jid}</code> (Runtime: {float(results.get('backend_elapsed') or 0.0):.2f}s)
+            <div style="background: rgba(160, 210, 235, 0.25); border: 1px solid rgba(208, 189, 244, 0.50); border-radius: 8px; padding: 10px 14px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center;">
+                <span style="font-size: 0.85rem; color: #494D5F;">
+                    📡 <strong>FastAPI Backend Certified Job:</strong> <code style="color:#6F46A0;">{b_jid}</code> (Runtime: {float(results.get('backend_elapsed') or 0.0):.2f}s)
                 </span>
-                <span style="font-size: 0.75rem; color: #34D399; font-weight: 600;">DIRECT CLOUD ARTIFACTS READY</span>
+                <span style="font-size: 0.75rem; color: #8458B3; font-weight: 600;">DIRECT CLOUD ARTIFACTS READY</span>
             </div>
             """, unsafe_allow_html=True)
             c_ba1, c_ba2, c_ba3, c_ba4 = st.columns(4)
@@ -988,7 +988,7 @@ def render_single_registration_tab(available_images: list, history_mgr: Any, cfg
             <span class="step-number">01</span>
             <div>
                 <div class="step-title">Mission Imagery Ingestion</div>
-                <div style="font-size: 0.82rem; color: #CBD5E1;">Select heterogeneous lunar orbital scenes or upload custom datasets for sub-pixel co-registration.</div>
+                <div style="font-size: 0.82rem; color: rgba(73, 77, 95, 0.78);">Select heterogeneous lunar orbital scenes or upload custom datasets for sub-pixel co-registration.</div>
             </div>
         </div>
         """, unsafe_allow_html=True)
@@ -1056,9 +1056,9 @@ def render_single_registration_tab(available_images: list, history_mgr: Any, cfg
                     <div class="scene-meta-card">
                         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
                             <span class="telemetry-pill">{src_item['mission']} • {src_item['sensor']}</span>
-                            <span style="font-family:'JetBrains Mono',monospace; font-size:0.75rem; color:#38BDF8;">{src_item['res']}</span>
+                            <span style="font-family:'JetBrains Mono',monospace; font-size:0.75rem; color:#8458B3;">{src_item['res']}</span>
                         </div>
-                        <div style="font-family:'JetBrains Mono',monospace; font-size:0.75rem; color:#CBD5E1; word-break:break-all;">{src_item['basename']}</div>
+                        <div style="font-family:'JetBrains Mono',monospace; font-size:0.75rem; color:rgba(73,77,95,0.78); word-break:break-all;">{src_item['basename']}</div>
                     </div>
                     """, unsafe_allow_html=True)
                     if src_path_final and os.path.exists(src_path_final):
@@ -1083,9 +1083,9 @@ def render_single_registration_tab(available_images: list, history_mgr: Any, cfg
                     <div class="scene-meta-card">
                         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
                             <span class="telemetry-pill">{ref_item['mission']} • {ref_item['sensor']}</span>
-                            <span style="font-family:'JetBrains Mono',monospace; font-size:0.75rem; color:#38BDF8;">{ref_item['res']}</span>
+                            <span style="font-family:'JetBrains Mono',monospace; font-size:0.75rem; color:#8458B3;">{ref_item['res']}</span>
                         </div>
-                        <div style="font-family:'JetBrains Mono',monospace; font-size:0.75rem; color:#CBD5E1; word-break:break-all;">{ref_item['basename']}</div>
+                        <div style="font-family:'JetBrains Mono',monospace; font-size:0.75rem; color:rgba(73,77,95,0.78); word-break:break-all;">{ref_item['basename']}</div>
                     </div>
                     """, unsafe_allow_html=True)
                     if ref_path_final and os.path.exists(ref_path_final):
@@ -1160,23 +1160,23 @@ def render_single_registration_tab(available_images: list, history_mgr: Any, cfg
             <span class="step-number">02</span>
             <div>
                 <div class="step-title">Registration Command Center</div>
-                <div style="font-size: 0.82rem; color: #CBD5E1;">Select algorithmic engine architecture and initiate sub-pixel feature extraction.</div>
+                <div style="font-size: 0.82rem; color: rgba(73, 77, 95, 0.78);">Select algorithmic engine architecture and initiate sub-pixel feature extraction.</div>
             </div>
         </div>
         <div style="display:flex; flex-wrap:wrap; gap:8px; margin: 10px 0 14px 0;">
-            <span style="background:rgba(56,189,248,0.12); border:1px solid rgba(56,189,248,0.3); border-radius:16px; padding:3px 10px; font-size:0.73rem; color:#38BDF8; font-weight:600;">
+            <span style="background:rgba(208,189,244,0.35); border:1px solid rgba(208,189,244,0.50); border-radius:16px; padding:3px 10px; font-size:0.73rem; color:#494D5F; font-weight:600;">
                 ⚡ Simultaneous ThreadPool
             </span>
-            <span style="background:rgba(56,189,248,0.10); border:1px solid rgba(56,189,248,0.25); border-radius:16px; padding:3px 10px; font-size:0.73rem; color:#7DD3FC; font-weight:600;">
+            <span style="background:rgba(160,210,235,0.32); border:1px solid rgba(208,189,244,0.50); border-radius:16px; padding:3px 10px; font-size:0.73rem; color:#494D5F; font-weight:600;">
                 🌔 YOLO11 Crater Landmarks
             </span>
-            <span style="background:rgba(52,211,153,0.12); border:1px solid rgba(52,211,153,0.3); border-radius:16px; padding:3px 10px; font-size:0.73rem; color:#34D399; font-weight:600;">
+            <span style="background:rgba(208,189,244,0.35); border:1px solid rgba(208,189,244,0.50); border-radius:16px; padding:3px 10px; font-size:0.73rem; color:#494D5F; font-weight:600;">
                 🟢 RootSIFT Two-Tier Baseline
             </span>
-            <span style="background:rgba(167,139,250,0.12); border:1px solid rgba(167,139,250,0.3); border-radius:16px; padding:3px 10px; font-size:0.73rem; color:#C084FC; font-weight:600;">
+            <span style="background:rgba(160,210,235,0.32); border:1px solid rgba(208,189,244,0.50); border-radius:16px; padding:3px 10px; font-size:0.73rem; color:#494D5F; font-weight:600;">
                 🔺 Multi-Scale Pyramid (0.5x, 1.0x, 1.5x)
             </span>
-            <span style="background:rgba(244,114,182,0.12); border:1px solid rgba(244,114,182,0.3); border-radius:16px; padding:3px 10px; font-size:0.73rem; color:#F472B6; font-weight:600;">
+            <span style="background:rgba(208,189,244,0.35); border:1px solid rgba(208,189,244,0.50); border-radius:16px; padding:3px 10px; font-size:0.73rem; color:#494D5F; font-weight:600;">
                 🎯 Sub-Pixel Parabolic Peak Refinement
             </span>
         </div>
@@ -1204,7 +1204,7 @@ def render_single_registration_tab(available_images: list, history_mgr: Any, cfg
         if engine_mode == "⚡ OmniRoute Multi-AI Gateway":
             c_omni1, c_omni2 = st.columns([1.2, 2.8], vertical_alignment="center")
             with c_omni1:
-                st.markdown("<span style='font-size:0.85rem; font-weight:600; color:#38BDF8;'>Routing Strategy:</span>", unsafe_allow_html=True)
+                st.markdown("<span style='font-size:0.85rem; font-weight:600; color:#8458B3;'>Routing Strategy:</span>", unsafe_allow_html=True)
             with c_omni2:
                 selected_strat = st.pills(
                     "OmniRoute Strategy",
@@ -1257,7 +1257,7 @@ def render_single_registration_tab(available_images: list, history_mgr: Any, cfg
         elif engine_mode == "🌙 LunarFusion Adaptive AI":
             c_mode1, c_mode2 = st.columns([1.2, 2], vertical_alignment="center")
             with c_mode1:
-                st.markdown("<span style='font-size:0.85rem; font-weight:600; color:#E2E8F0;'>Performance Profile:</span>", unsafe_allow_html=True)
+                st.markdown("<span style='font-size:0.85rem; font-weight:600; color:#494D5F;'>Performance Profile:</span>", unsafe_allow_html=True)
             with c_mode2:
                 selected_speed = st.pills(
                     "Speed Profile",
@@ -1454,10 +1454,10 @@ def render_single_registration_tab(available_images: list, history_mgr: Any, cfg
                     "failed":  '<span class="model-dot-failed"></span>',
                 }
                 status_labels = {
-                    "pending": "<span style='color:#CBD5E1'>Waiting…</span>",
-                    "running": "<span style='color:#F59E0B'>⚡ Running</span>",
-                    "done":    "<span style='color:#10B981'>✅ Done</span>",
-                    "failed":  "<span style='color:#F43F5E'>❌ Failed</span>",
+                    "pending": "<span style='color:rgba(73,77,95,0.78)'>Waiting…</span>",
+                    "running": "<span style='color:#8458B3'>⚡ Running</span>",
+                    "done":    "<span style='color:#6F46A0'>✅ Done</span>",
+                    "failed":  "<span style='color:#494D5F'>❌ Failed</span>",
                 }
                 rows_html = ""
                 for emoji, label, key in ALL_MODELS:
@@ -1469,18 +1469,18 @@ def render_single_registration_tab(available_images: list, history_mgr: Any, cfg
                     rows_html += f"""
                     <div class="model-status-row">
                         {dot_map[st_tag]}
-                        <span style="color:#E2E8F0; min-width:180px">{emoji} {label}</span>
+                        <span style="color:#494D5F; min-width:180px">{emoji} {label}</span>
                         <span style="flex:1">{status_labels[st_tag]}</span>
-                        <span style="color:#CBD5E1; font-size:0.78rem">{inlier_str}{rmse_str}</span>
+                        <span style="color:rgba(73,77,95,0.78); font-size:0.78rem">{inlier_str}{rmse_str}</span>
                     </div>"""
                 status_placeholder.markdown(f"""
                 <div class="autonomous-status-card">
                     <div style="font-family:'Plus Jakarta Sans',sans-serif; font-weight:700;
-                                color:#C084FC; margin-bottom:10px; font-size:0.9rem;">
+                                color:#8458B3; margin-bottom:10px; font-size:0.9rem;">
                         🤖 Autonomous Benchmark — Live Engine Status
                     </div>
                     {rows_html}
-                    <div style="margin-top:10px; font-size:0.75rem; color:#CBD5E1">{current_msg}</div>
+                    <div style="margin-top:10px; font-size:0.75rem; color:rgba(73,77,95,0.78)">{current_msg}</div>
                 </div>""", unsafe_allow_html=True)
 
             best_result = None
@@ -1556,16 +1556,16 @@ def render_single_registration_tab(available_images: list, history_mgr: Any, cfg
                 "lightglue": "DISK+LightGlue", "ni_lfm": "NI-LFM (NASA-IBM)"
             }
             for rank, (k, inl, rmse) in enumerate(leaderboard_rows):
-                highlight = "background: rgba(168,85,247,0.12); border-color: rgba(168,85,247,0.4);" if k == best_model_key else ""
+                highlight = "background: rgba(208,189,244,0.35); border-color: #8458B3;" if k == best_model_key else ""
                 lb_html += f"""
                 <div style="display:flex; align-items:center; gap:12px; padding:8px 14px;
-                            border:1px solid rgba(255,255,255,0.07); border-radius:8px;
+                            border:1px solid rgba(208,189,244,0.50); border-radius:8px;
                             margin-bottom:6px; {highlight}">
                     <span style="font-size:1.1rem; min-width:28px">{medals[rank] if rank < len(medals) else '—'}</span>
-                    <span style="color:#E2E8F0; font-weight:600; min-width:180px">{label_map.get(k, k)}</span>
-                    <span style="color:#34D399; font-family:'JetBrains Mono',monospace; font-size:0.85rem">{inl:,} inliers</span>
-                    <span style="color:#CBD5E1; font-family:'JetBrains Mono',monospace; font-size:0.85rem; margin-left:auto">{rmse:.3f} px RMSE</span>
-                    {'<span style="background:#7C3AED; color:white; font-size:0.7rem; padding:2px 8px; border-radius:20px; margin-left:8px; font-weight:600;">AUTO-SELECTED</span>' if k == best_model_key else ''}
+                    <span style="color:#494D5F; font-weight:600; min-width:180px">{label_map.get(k, k)}</span>
+                    <span style="color:#8458B3; font-family:'JetBrains Mono',monospace; font-size:0.85rem">{inl:,} inliers</span>
+                    <span style="color:rgba(73,77,95,0.78); font-family:'JetBrains Mono',monospace; font-size:0.85rem; margin-left:auto">{rmse:.3f} px RMSE</span>
+                    {'<span style="background:#8458B3; color:#FFFFFF; font-size:0.7rem; padding:2px 8px; border-radius:20px; margin-left:8px; font-weight:600;">AUTO-SELECTED</span>' if k == best_model_key else ''}
                 </div>"""
             st.markdown(lb_html, unsafe_allow_html=True)
 
@@ -1655,22 +1655,22 @@ def render_single_registration_tab(available_images: list, history_mgr: Any, cfg
         )
 
         st.markdown("""
-        <div style="background: linear-gradient(135deg, rgba(6, 214, 160, 0.12) 0%, rgba(14, 165, 233, 0.08) 100%); 
-                    border: 1px solid rgba(6, 214, 160, 0.45); 
+        <div style="background: linear-gradient(135deg, rgba(160, 210, 235, 0.25) 0%, rgba(208, 189, 244, 0.30) 100%); 
+                    border: 1px solid rgba(208, 189, 244, 0.50); 
                     border-radius: 12px; 
                     padding: 14px 18px; 
                     margin: 18px 0 10px 0;">
             <div style="display: flex; align-items: center; justify-content: space-between;">
                 <div>
-                    <span style="font-weight: 700; color: #06D6A0; font-size: 0.92rem; display: flex; align-items: center; gap: 6px;">
+                    <span style="font-weight: 700; color: #8458B3; font-size: 0.92rem; display: flex; align-items: center; gap: 6px;">
                         ⚡ Zero-Friction Registration-to-3D Auto-Binding Ready
                     </span>
-                    <div style="font-size: 0.8rem; color: #CBD5E1; margin-top: 4px;">
+                    <div style="font-size: 0.8rem; color: #494D5F; margin-top: 4px;">
                         These registered stereo frames and verified tie-points are locked in session memory. 
                         Switch to <strong>Tab 5: 3D Topography &amp; DEM</strong> to generate 3D point clouds and Blender renders immediately without downloading or re-uploading files.
                     </div>
                 </div>
-                <span style="background: rgba(6, 214, 160, 0.2); border: 1px solid #06D6A0; color: #06D6A0; font-size: 0.72rem; font-weight: 700; padding: 4px 10px; border-radius: 16px; white-space: nowrap;">
+                <span style="background: #8458B3; border: 1px solid #8458B3; color: #FFFFFF; font-size: 0.72rem; font-weight: 700; padding: 4px 10px; border-radius: 16px; white-space: nowrap;">
                     SESSION LOCKED
                 </span>
             </div>

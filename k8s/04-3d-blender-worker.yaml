@@ -1,0 +1,67 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: clarity-3d-blender
+  namespace: clarity-lunar
+  labels:
+    app: clarity-3d-blender
+    tier: topography-3d
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: clarity-3d-blender
+  template:
+    metadata:
+      labels:
+        app: clarity-3d-blender
+        tier: topography-3d
+    spec:
+      containers:
+        - name: dem-psr-blender-engine
+          image: clarity-lunar:latest
+          imagePullPolicy: IfNotPresent
+          command: ["python", "run_backend.py", "--host", "0.0.0.0", "--port", "8002"]
+          ports:
+            - containerPort: 8002
+              name: http-3d
+          env:
+            - name: BACKEND_PORT
+              value: "8002"
+          envFrom:
+            - configMapRef:
+                name: clarity-config
+          readinessProbe:
+            httpGet:
+              path: /api/v1/health
+              port: 8002
+            initialDelaySeconds: 10
+            periodSeconds: 20
+          resources:
+            requests:
+              cpu: "1000m"
+              memory: "2Gi"
+            limits:
+              cpu: "4000m"
+              memory: "6Gi"
+          volumeMounts:
+            - name: lunar-data
+              mountPath: /app/data
+      volumes:
+        - name: lunar-data
+          persistentVolumeClaim:
+            claimName: clarity-data-pvc
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: clarity-3d-blender-svc
+  namespace: clarity-lunar
+spec:
+  type: ClusterIP
+  selector:
+    app: clarity-3d-blender
+  ports:
+    - name: http-3d
+      port: 8002
+      targetPort: 8002

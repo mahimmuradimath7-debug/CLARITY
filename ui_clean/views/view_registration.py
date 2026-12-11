@@ -23,9 +23,9 @@ def render() -> None:
     
     col_s, col_r = st.columns(2)
     with col_s:
-        f_src = st.file_uploader("Upload custom source (Image A)", type=["png", "jpg", "tif", "tiff"], key="uploader_src")
+        f_src = st.file_uploader("Upload custom source (Image A)", type=["png", "jpg", "tif", "tiff", "img"], key="uploader_src")
     with col_r:
-        f_ref = st.file_uploader("Upload custom reference (Image B)", type=["png", "jpg", "tif", "tiff"], key="uploader_ref")
+        f_ref = st.file_uploader("Upload custom reference (Image B)", type=["png", "jpg", "tif", "tiff", "img"], key="uploader_ref")
         
     src, ref = services.get_pair(preset, f_src, f_ref)
     
@@ -43,11 +43,12 @@ def render() -> None:
     # ---------------- 2. ALGORITHM CONFIGURATION ----------------
     st.subheader("2. Configure algorithm parameters", anchor=False)
     with st.container(border=True):
-        a1, a2, a3 = st.columns([1.5, 1, 1])
+        a1, a2, a3, a4 = st.columns([1.5, 0.9, 1.0, 0.7])
         from config import AVAILABLE_MATCHERS
         matcher = a1.selectbox("Feature matcher engine", AVAILABLE_MATCHERS)
         outlier = a2.selectbox("Outlier filter", ["MAGSAC++", "RANSAC classical"])
         transform = a3.selectbox("Transformation model", ["Thin plate spline (TPS)", "Homography (8-DOF)", "Affine (6-DOF)"])
+        max_dim = a4.selectbox("Max dim (px)", [1024, 2048, 4096], index=1, help="Use 4096 px to resolve fine crater rims across scale disparities.")
 
         c_opt1, c_opt2, c_opt3 = st.columns(3)
         hapke_shadow = c_opt1.toggle(
@@ -93,6 +94,7 @@ def render() -> None:
             matcher=matcher,
             outlier=outlier,
             transform=transform,
+            max_dim=max_dim,
             hapke_shadow=hapke_shadow,
             cross_sun_resilience=cross_sun_resilience,
             subpixel_soft_argmax=subpixel_soft_argmax,
@@ -174,12 +176,13 @@ def render() -> None:
     s_img, r_img = st.session_state.get("images", (src, ref))
     warped_s = res.get("img_src_warped", s_img)
     
-    t1, t2, t3, t4, t5 = st.tabs([
+    t1, t2, t3, t4, t5, t6 = st.tabs([
         ":material/timeline: Tie-point vectors",
         ":material/grid_view: Checkerboard alignment",
         ":material/difference: Seam difference heatmap",
         ":material/bar_chart: Residual distribution",
         ":material/wb_sunny: Hapke albedo (Shadow-free)",
+        ":material/compare: Multi-temporal change detection",
     ])
     
     with t1:
@@ -203,21 +206,21 @@ def render() -> None:
         fig.add_trace(go.Histogram(
             x=residuals,
             nbinsx=40,
-            marker_color="#38BDF8",
+            marker_color="#8458B3",
             opacity=0.85,
             name="Inlier residuals",
         ))
         fig.add_vline(
             x=0.50,
             line_dash="dash",
-            line_color="#EF4444",
+            line_color="#6F46A0",
             annotation_text="0.50 px Sub-pixel ceiling",
             annotation_position="top right",
         )
         fig.add_vline(
             x=0.15,
             line_dash="dot",
-            line_color="#10B981",
+            line_color="#A0D2EB",
             annotation_text="0.15 px Soft-argmax target",
             annotation_position="top left",
         )
@@ -228,7 +231,7 @@ def render() -> None:
             yaxis_title="Inlier frequency",
             paper_bgcolor="rgba(0,0,0,0)",
             plot_bgcolor="rgba(0,0,0,0)",
-            font=dict(color="#F8FAFC"),
+            font=dict(color="#494D5F"),
         )
         st.plotly_chart(fig, width="stretch")
 
@@ -247,4 +250,87 @@ def render() -> None:
         with c_h2:
             st.image(hapke_r, caption="Reference: Physical Hapke Albedo (Shadow-free)", width="stretch")
         st.caption(":material/light_mode: **Physical Albedo Decoupling**: Eliminates false tie-point migration across shifting crater shadows while preserving high-contrast crater rims.")
+
+    with t6:
+        st.caption(
+            "Detects newly formed impact craters, fresh ejecta halos, and regolith disturbances between "
+            "registered Epoch 1 (Reference) and warped Epoch 2 (Source) after Hapke illumination normalization."
+        )
+        cd1, cd2, cd3 = st.columns([1.2, 1.2, 1.0])
+        norm_hapke_cd = cd1.toggle(
+            "Hapke cross-sun shadow filtering",
+            value=True,
+            key="cd_hapke_toggle",
+            help="Decouples solar angle disparities so shifting shadows do not cause false change detections.",
+        )
+        z_thresh_cd = cd2.slider(
+            "Anomaly z-score threshold",
+            min_value=1.5,
+            max_value=5.0,
+            value=2.4,
+            step=0.1,
+            key="cd_z_slider",
+        )
+        min_area_cd = cd3.slider(
+            "Min change area (px)",
+            min_value=8,
+            max_value=80,
+            value=16,
+            step=4,
+            key="cd_area_slider",
+        )
+
+        from config import GSD_REF
+        craters_ref = res.get("craters")
+        chg = services.run_change_detection(
+            img_before=r_img,
+            img_after=warped_s,
+            craters_before=craters_ref,
+            craters_after=None,
+            gsd_m=GSD_REF,
+            z_thresh=z_thresh_cd,
+            min_area_px=min_area_cd,
+            normalize_hapke=norm_hapke_cd,
+        )
+
+        cm1, cm2, cm3, cm4 = st.columns(4)
+        cm1.metric("Detected change events", f"{chg['change_count']}", border=True)
+        cm2.metric("New impact craters", f"{chg.get('new_crater_count', 0)}", border=True)
+        cm3.metric("Changed surface area", f"{chg['changed_area_m2']:.1f} m²", border=True)
+        cm4.metric("Changed fraction", f"{chg['changed_fraction_pct']:.2f}%", border=True)
+
+        cv1, cv2 = st.columns(2)
+        with cv1:
+            st.image(chg["overlay_img"], caption="Detected Surface Changes & Impact Events", width="stretch")
+        with cv2:
+            fig_anom = go.Figure(go.Heatmap(
+                z=chg["anomaly_map"],
+                colorscale="Inferno",
+                colorbar=dict(title="Z-Score"),
+            ))
+            fig_anom.update_layout(
+                height=360,
+                margin=dict(l=0, r=0, t=10, b=0),
+                paper_bgcolor="rgba(0,0,0,0)",
+                plot_bgcolor="rgba(0,0,0,0)",
+                font=dict(color="#494D5F"),
+            )
+            st.plotly_chart(fig_anom, width="stretch")
+
+        if chg["change_events"]:
+            import pandas as pd
+            ev_df = pd.DataFrame([
+                {k: v for k, v in ev.items() if k != "polygon_px" and k != "bbox_px"}
+                for ev in chg["change_events"]
+            ])
+            st.dataframe(ev_df, hide_index=True, width="stretch")
+            st.download_button(
+                "Export surface change polygons (GeoJSON)",
+                data=chg["geojson"].encode("utf-8"),
+                file_name="lunar_surface_changes.geojson",
+                mime="application/geo+json",
+                icon=":material/download:",
+            )
+        else:
+            st.success("No physical surface anomalies exceeded the detection threshold between Epoch 1 and Epoch 2.")
 

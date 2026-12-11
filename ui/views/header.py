@@ -32,8 +32,8 @@ def render_cosmic_header() -> None:
     if not st.session_state.get("authenticated", False):
         with st.container():
             st.markdown("""
-            <div style="background:rgba(16,26,54,0.65); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); border:1px solid rgba(255,255,255,0.10); border-radius:12px; padding:12px 18px; margin: 4px 0 16px 0; box-shadow:0 8px 32px -4px rgba(2,6,23,0.55), inset 0 1px 0 rgba(255,255,255,0.12);">
-                <div style="font-size:0.75rem; font-weight:700; color:#38BDF8; letter-spacing:0.06em; display:flex; align-items:center; gap:8px;">
+            <div style="background:#FFFFFF; backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); border:1px solid rgba(208,189,244,0.50); border-radius:12px; padding:12px 18px; margin: 4px 0 16px 0; box-shadow:0 8px 32px -4px rgba(132,88,179,0.16), inset 0 1px 0 rgba(255,255,255,0.85);">
+                <div style="font-size:0.75rem; font-weight:700; color:#8458B3; letter-spacing:0.06em; display:flex; align-items:center; gap:8px;">
                     <span>🛡️</span> MISSION CONTROL DIRECT AUTHENTICATION CONSOLE
                 </div>
             </div>
@@ -70,22 +70,22 @@ def render_cosmic_header() -> None:
     tier = st.session_state.get("clearance_tier", "Level 4")
     st.html(f"""
     <div id="pipeline-registration-section" style="padding-top: 6px; margin-bottom: 8px;">
-        <div style="display:flex; justify-content:space-between; align-items:center; background:rgba(14,23,48,0.65); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); border:1px solid rgba(255,255,255,0.10); border-radius:12px; padding:12px 18px; margin-bottom:14px; box-shadow:0 8px 32px -4px rgba(2,6,23,0.55), inset 0 1px 0 rgba(255,255,255,0.12);">
+        <div style="display:flex; justify-content:space-between; align-items:center; background:#FFFFFF; backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); border:1px solid rgba(208,189,244,0.50); border-radius:12px; padding:12px 18px; margin-bottom:14px; box-shadow:0 8px 32px -4px rgba(132,88,179,0.16), inset 0 1px 0 rgba(255,255,255,0.85);">
             <div style="display:flex; align-items:center; gap:12px;">
                 <span style="font-size:1.3rem;">🛰️</span>
                 <div>
-                    <div style="font-size:0.92rem; font-weight:700; color:#FFFFFF; letter-spacing:0.02em; display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-                        <span style="color:#38BDF8; font-weight:800;">CLARITY*</span>
-                        <span style="color:rgba(255,255,255,0.25);">|</span>
+                    <div style="font-size:0.92rem; font-weight:700; color:#494D5F; letter-spacing:0.02em; display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                        <span style="color:#8458B3; font-weight:800;">CLARITY*</span>
+                        <span style="color:rgba(208,189,244,0.80);">|</span>
                         <span>CHANDRAYAAN LUNAR AI REGISTRATION &amp; 3D MAPPING</span>
-                        <span style="background:rgba(52,211,153,0.12); border:1px solid rgba(52,211,153,0.30); border-radius:6px; font-size:0.68rem; padding:2px 8px; color:#34D399; font-weight:600; font-family:'JetBrains Mono',monospace;">AUTH: {callsign}</span>
+                        <span style="background:rgba(208,189,244,0.35); border:1px solid rgba(208,189,244,0.50); border-radius:6px; font-size:0.68rem; padding:2px 8px; color:#494D5F; font-weight:600; font-family:'JetBrains Mono',monospace;">AUTH: {callsign}</span>
                     </div>
-                    <div style="font-size:0.75rem; color:#94A3B8; margin-top:2px;">Planetary Geodesy &amp; Photogrammetry Suite · Clearance: {tier}</div>
+                    <div style="font-size:0.75rem; color:rgba(73,77,95,0.78); margin-top:2px;">Planetary Geodesy &amp; Photogrammetry Suite · Clearance: {tier}</div>
                 </div>
             </div>
             <div style="display:flex; align-items:center; gap:10px;">
-                <span style="display:inline-flex; align-items:center; gap:6px; background:rgba(52,211,153,0.12); border:1px solid rgba(52,211,153,0.30); border-radius:20px; padding:4px 12px; font-size:0.72rem; font-weight:600; color:#34D399; font-family:'JetBrains Mono',monospace;">
-                    <span style="width:6px; height:6px; border-radius:50%; background:#34D399; box-shadow:0 0 8px #34D399; display:inline-block;"></span> System Ready
+                <span style="display:inline-flex; align-items:center; gap:6px; background:rgba(160,210,235,0.32); border:1px solid rgba(208,189,244,0.50); border-radius:20px; padding:4px 12px; font-size:0.72rem; font-weight:600; color:#494D5F; font-family:'JetBrains Mono',monospace;">
+                    <span style="width:6px; height:6px; border-radius:50%; background:#8458B3; box-shadow:0 0 8px #8458B3; display:inline-block;"></span> System Ready
                 </span>
                 <button onclick="window.scrollToCosmicGateway ? window.scrollToCosmicGateway() : (document.getElementById('isro-cosmic-gateway') && document.getElementById('isro-cosmic-gateway').scrollIntoView({{behavior:'smooth'}}))" class="floating-hud-btn" style="position:static; padding:5px 12px; font-size:0.74rem;">
                     Mission Top ↑

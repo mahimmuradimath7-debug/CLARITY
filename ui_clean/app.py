@@ -14,10 +14,10 @@ st.set_page_config(page_title="CLARITY*", page_icon=":material/dark_mode:", layo
 
 import theme
 from components.header import sidebar
-from views import view_dashboard, view_registration, view_dem_3d, view_crater_hazard, view_evaluation
+from views import view_dashboard, view_registration, view_dem_3d, view_crater_hazard, view_evaluation, view_multiscene
 from config import NAV
 
 theme.apply()
-ROUTES = [view_dashboard, view_registration, view_dem_3d, view_crater_hazard, view_evaluation]
+ROUTES = [view_dashboard, view_registration, view_dem_3d, view_crater_hazard, view_evaluation, view_multiscene]
 page = sidebar()
 ROUTES[NAV.index(page)].render()

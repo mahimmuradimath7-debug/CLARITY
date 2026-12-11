@@ -429,13 +429,13 @@ def interactive_match_plot(
             ref_hover.append(f"<b>Tie-Point #{idx + 1}</b><br>Anchor: ({orig_rx:.1f}, {orig_ry:.1f})<br>Displacement: {disp:.1f} px")
 
         if color_palette == "gold":
-            line_col = "rgba(255, 183, 3, 0.85)"
-            src_dot_col = "#FF7A00"
-            ref_dot_col = "#00F0FF"
+            line_col = "rgba(132, 88, 179, 0.85)"
+            src_dot_col = "#8458B3"
+            ref_dot_col = "#A0D2EB"
         else:
-            line_col = "rgba(0, 240, 255, 0.85)"
-            src_dot_col = "#FF9E0B"
-            ref_dot_col = "#10B981"
+            line_col = "rgba(111, 70, 160, 0.85)"
+            src_dot_col = "#8458B3"
+            ref_dot_col = "#D0BDF4"
 
         if lines_x:
             fig.add_trace(go.Scattergl(
@@ -482,19 +482,19 @@ def interactive_match_plot(
     fig.update_xaxes(showgrid=False, range=[0, canvas_w], visible=False)
     fig.update_yaxes(showgrid=False, range=[0, common_h], visible=False)
     fig.update_layout(
-        template="plotly_dark",
+        template="plotly_white",
         margin=dict(l=10, r=10, t=30, b=10),
         height=plot_height,
-        plot_bgcolor="rgba(11, 15, 25, 0)",
-        paper_bgcolor="rgba(11, 15, 25, 0)",
+        plot_bgcolor="rgba(0, 0, 0, 0)",
+        paper_bgcolor="rgba(0, 0, 0, 0)",
         legend=dict(
             orientation="h",
             yanchor="bottom",
             y=1.02,
             xanchor="center",
             x=0.5,
-            font=dict(color="#E2E8F0", size=12),
-            bgcolor="rgba(11, 22, 40, 0.7)"
+            font=dict(color="#494D5F", size=12),
+            bgcolor="rgba(255, 255, 255, 0.88)"
         ),
         uirevision="match_plot"
     )
@@ -701,7 +701,7 @@ def generate_dem_preview(
                 x=x_pts, y=y_pts, z=z_pts + 8.0,
                 mode="markers",
                 marker=dict(
-                    size=4, color="rgba(56, 189, 248, 0.85)",
+                    size=4, color="rgba(132, 88, 179, 0.85)",
                     line=dict(width=1, color="white"),
                     symbol="circle",
                 ),
@@ -726,27 +726,28 @@ def generate_dem_preview(
     )
 
     fig.update_layout(
-        title=dict(text=title_str, font=dict(size=13, color="#E2E8F0")),
-        template="plotly_dark",
+        title=dict(text=title_str, font=dict(size=13, color="#494D5F")),
+        template="plotly_white",
         scene=dict(
-            xaxis=dict(title="X (m)", gridcolor="rgba(255,255,255,0.07)", showbackground=False),
-            yaxis=dict(title="Y (m)", gridcolor="rgba(255,255,255,0.07)", showbackground=False),
-            zaxis=dict(title="Elevation Z (m)", gridcolor="rgba(255,255,255,0.07)", showbackground=False),
+            xaxis=dict(title="X (m)", gridcolor="rgba(208,189,244,0.50)", showbackground=False),
+            yaxis=dict(title="Y (m)", gridcolor="rgba(208,189,244,0.50)", showbackground=False),
+            zaxis=dict(title="Elevation Z (m)", gridcolor="rgba(208,189,244,0.50)", showbackground=False),
             aspectratio=dict(x=1.0, y=max(0.2, min(5.0, aspect_y)), z=max(0.15, aspect_z)),
             camera=dict(
                 eye=dict(x=1.35, y=-1.35, z=0.9),
                 center=dict(x=0, y=0, z=-0.1)
             ),
-            bgcolor="rgba(7, 11, 20, 0.0)",
+            bgcolor="rgba(0, 0, 0, 0.0)",
         ),
         height=680,
         margin=dict(l=10, r=10, t=50, b=10),
-        paper_bgcolor="rgba(11, 15, 25, 0)",
-        plot_bgcolor="rgba(11, 15, 25, 0)",
+        paper_bgcolor="rgba(0, 0, 0, 0)",
+        plot_bgcolor="rgba(0, 0, 0, 0)",
+        font=dict(color="#494D5F"),
         legend=dict(
             x=0.01, y=0.98,
-            bgcolor="rgba(15, 23, 42, 0.7)",
-            font=dict(size=11, color="#CBD5E1"),
+            bgcolor="rgba(255, 255, 255, 0.88)",
+            font=dict(size=11, color="#494D5F"),
         ),
         annotations=[dict(
             text=(
@@ -757,7 +758,7 @@ def generate_dem_preview(
             ),
             xref="paper", yref="paper",
             x=0.0, y=-0.04, showarrow=False,
-            font=dict(size=10.5, color="#94A3B8"),
+            font=dict(size=10.5, color="#494D5F"),
             align="left",
         )],
     )
