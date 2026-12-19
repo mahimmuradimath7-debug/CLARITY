@@ -1,43 +1,41 @@
-# Base image with Python 3.9 and CUDA support for LoFTR acceleration
-FROM nvidia/cuda:11.8.0-cudnn8-runtime-ubuntu22.04
+# Multi-arch runtime (linux/arm64 + linux/amd64) for FastAPI API & Streamlit UI
+FROM python:3.10-slim
 
-# Set working directory
 WORKDIR /app
 
-# Prevent interactive prompts during apt installations
-ENV DEBIAN_FRONTEND=noninteractive
+ENV DEBIAN_FRONTEND=noninteractive \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PYTHONPATH=/app \
+    YOLO_CONFIG_DIR=/tmp/Ultralytics \
+    MPLCONFIGDIR=/tmp/matplotlib \
+    OPENCV_IO_MAX_IMAGE_PIXELS=1099511627776
 
-# Install system dependencies (OpenCV requires libgl1-mesa-glx)
-RUN apt-get update && apt-get install -y \
-    python3.10 \
-    python3-pip \
-    libgl1-mesa-glx \
+# System runtime dependencies for OpenCV, rasterio, scientific libs & healthchecks
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    curl \
+    libgl1 \
     libglib2.0-0 \
-    git \
+    libgomp1 \
+    libsm6 \
+    libxext6 \
+    libxrender1 \
     && rm -rf /var/lib/apt/lists/*
 
-# Symlink python3 to python
-RUN ln -s /usr/bin/python3.10 /usr/bin/python
-
-# Copy requirements first to leverage Docker cache
+# Install Python packages first to preserve Docker layer caching
 COPY requirements.txt .
+RUN grep -viE "^(romatch|romav2)\b" requirements.txt > /tmp/requirements-core.txt \
+    && pip install --no-cache-dir --upgrade pip \
+    && pip install --no-cache-dir -r /tmp/requirements-core.txt requests \
+    && (pip install --no-cache-dir romatch romav2 || true) \
+    && rm -f /tmp/requirements-core.txt
 
-# Install Python dependencies (adding missing ones like fastapi, uvicorn)
-RUN pip install --no-cache-dir -r requirements.txt \
-    && pip install --no-cache-dir fastapi uvicorn reportlab
-
-# Copy the entire project
+# Copy project source, UI, configs, samples, and models (filtered via .dockerignore)
 COPY . .
 
-# Expose ports for Streamlit (8501) and FastAPI (8000)
-EXPOSE 8501 8000
+RUN mkdir -p /app/data /app/outputs /tmp/Ultralytics /tmp/matplotlib
 
-# Create a startup script to run both services
-RUN echo '#!/bin/bash\n\
-uvicorn api.main:app --host 0.0.0.0 --port 8000 &\n\
-streamlit run ui/app.py --server.port 8501 --server.address 0.0.0.0\n\
-wait -n\n\
-' > start.sh && chmod +x start.sh
+EXPOSE 8000 8501
 
-# Start both services
-CMD ["./start.sh"]
+# Default single-container command (overridden per service in docker-compose.yml & k8s/)
+CMD ["sh", "-c", "uvicorn api.main:app --host 0.0.0.0 --port 8000 & streamlit run ui_clean/app.py --server.port 8501 --server.address 0.0.0.0 --server.headless true"]

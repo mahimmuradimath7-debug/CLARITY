@@ -1,0 +1,34 @@
+# Version control & IDE metadata
+.git/
+.gitignore
+.pytest_cache/
+.vscode/
+.kilo/
+.agents/
+
+# Python caches & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+env/
+
+# Large local weights/archives mounted at runtime or host-only
+backbone/
+reference2/
+StereoPipeline*/
+NASA-IBM-Lunar-Foundation-Model-main/
+3D implimentation/
+New_ui/
+Report/
+runs/
+plots/
+research.pdf
+
+# Temporary & OS artifacts
+*.qub
+*.blend1
+*.blend2
+*.log
+.DS_Store

@@ -13,7 +13,7 @@ from typing import Any, Dict, List, Optional, Tuple
 import numpy as np
 import streamlit as st
 from PIL import Image
-from config import DEM_SPACING, GSD_REF, PRESETS, PROJECT_ROOT
+from config import BACKEND_API_URL, DEM_SPACING, GSD_REF, PRESETS, PROJECT_ROOT
 
 USE_REAL_PIPELINE = False
 
@@ -1488,11 +1488,12 @@ def export_canonical_audit_json(res: Dict[str, Any]) -> str:
     return json.dumps(out, indent=2, default=str)
 
 
-def check_fastapi_health(api_url: str = "http://127.0.0.1:8000") -> bool:
-    """Quick ping to check if FastAPI backend (run_backend.py / uvicorn) is online."""
+def check_fastapi_health(api_url: Optional[str] = None) -> bool:
+    """Quick ping to check if FastAPI backend (run_backend.py / Docker / K8s) is online."""
     import urllib.request
+    target = (api_url or BACKEND_API_URL).rstrip("/")
     try:
-        with urllib.request.urlopen(f"{api_url}/api/v1/health", timeout=0.6) as resp:
+        with urllib.request.urlopen(f"{target}/api/v1/health", timeout=0.6) as resp:
             return resp.status == 200
     except Exception:
         return False

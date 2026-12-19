@@ -2,7 +2,8 @@ from __future__ import annotations
 """Sidebar navigation, telemetry status, and session indicator."""
 from typing import Optional, Dict, Any
 import streamlit as st
-from config import NAV
+from config import BACKEND_API_URL, NAV
+import services
 
 def sidebar() -> str:
     with st.sidebar:
@@ -14,7 +15,10 @@ def sidebar() -> str:
         with st.container(border=True):
             st.caption("SYSTEM STATUS")
             st.markdown(":green[● Online] **Core Pipeline**")
-            st.caption("MAGSAC++ v2.4 Estimator  \nTPS Sub-pixel Warping  \nMPS / CPU Acceleration")
+            api_ok = services.check_fastapi_health()
+            api_state = ":green[● Connected]" if api_ok else ":gray[● Local Embedded]"
+            st.markdown(f"{api_state} **REST API**")
+            st.caption(f"Endpoint: `{BACKEND_API_URL}`  \nMAGSAC++ v2.4 Estimator  \nTPS Sub-pixel Warping  \nMPS / CPU Acceleration")
             
         with st.container(border=True):
             st.caption("QUALITY GATE POLICY")
